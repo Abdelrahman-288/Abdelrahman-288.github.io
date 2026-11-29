@@ -7,7 +7,7 @@
 <meta content="#05080c" name="theme-color"/>
 <meta content="dark" name="color-scheme"/>
 <title>Abdelrahman Ihab — AI · CV · Cybersecurity · Robotics</title>
-<meta name="description" content="Abdelrahman Ihab — Computer Engineering student at E-JUST building AI, computer vision, cybersecurity and robotics systems. MATE ROV 2026 Pioneer champion and author of a MedGU-26 paper on GNSS spoofing detection."/>
+<meta name="description" content="Abdelrahman Ihab — Computer Engineering student at E-JUST building AI, computer vision, cybersecurity and robotics systems. MATE ROV 2026 Pioneer champion, author of a MedGU-26 paper on GNSS spoofing detection and of URDF2DT (JAC-ECC 2026, IEEE Xplore)."/>
 <meta name="author" content="Abdelrahman Ihab"/>
 <link rel="canonical" href="https://abdelrahman-288.github.io/"/>
 <meta property="og:type" content="website"/>
@@ -643,6 +643,11 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 .pub-result-l{font-size:10px;color:var(--muted);margin-top:.6rem;line-height:1.55;letter-spacing:.04em;}
 .pub-note{font-size:10px;color:var(--muted);margin-top:1rem;line-height:1.6;}
 @media(max-width:768px){.pub-grid{grid-template-columns:1fr;gap:1.2rem;}}
+.pub-list{display:flex;flex-direction:column;gap:18px;}
+.pub-venue.alt{background:var(--blue);}
+.pub-tag.ok{color:var(--green);background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.3);}
+.pub-result+.pub-result{margin-top:10px;}
+.pub-links{display:flex;gap:7px;flex-wrap:wrap;margin-top:1rem;}
 
 /* "Currently building" strip */
 .wip-head{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:2.4rem 0 1rem;display:flex;align-items:center;gap:10px;}
@@ -696,7 +701,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 <span class="badge badge-r">Cybersecurity</span>
 <span class="badge badge-p">Robotics</span>
 <span class="badge badge-g">NLP / RAG</span>
-<span class="badge badge-a">Published · MedGU-26</span>
+<span class="badge badge-a">2 Papers · MedGU-26 · IEEE JAC-ECC</span>
 </div>
 <div class="hero-cta">
 <a class="btn btn-primary" href="#projects">View My Work</a>
@@ -717,7 +722,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 <p>I'm a <strong>fourth-year Computer Engineering student at E-JUST</strong> specializing in <span class="hl2">AI/ML</span>, <span class="hl2">Computer Vision</span>, <span class="hl2">Cybersecurity</span>, and <span class="hl2">Robotics</span>. I develop end-to-end systems spanning deep learning, NLP, retrieval-augmented generation, real-time vision, edge AI, and security.</p>
 <p>My experience includes <strong>5 industry internships</strong> across network administration, cybersecurity, and IT operations, plus intensive technical training with <strong>ITI, NTI/ITIDA, NVIDIA, IBM, Google, and Universal Robots Academy</strong>. I work primarily with Python, C/C++, PyTorch/TensorFlow, OpenCV, YOLO, Linux, FastAPI, FAISS, and modern LLM tooling.</p>
 <p>In 2026, I completed two consecutive ITI summer tracks in <span class="hl2">Network &amp; Cybersecurity</span> and <span class="hl2">Applied AI</span>. My recent work includes an end-to-end RAG customer-support system and a graduation project combining <strong>TinyML + Vision-Language Models</strong> for autonomous security patrol at the edge.</p>
-<p>On the research side, I co-authored a paper on <span class="hl2">deep-learning GNSS spoofing detection</span> that I presented at <strong>MedGU-26</strong> in Cairo (November 2026), and I'm building reproducible benchmarks for <span class="hl2">continual-learning fault diagnosis</span> on industrial pump data.</p>
+<p>On the research side, I co-authored a paper on <span class="hl2">deep-learning GNSS spoofing detection</span> that I presented at <strong>MedGU-26</strong> in Cairo (November 2026). I'm also first author of <strong>URDF2DT</strong>, a <span class="hl2">URDF-to-Denavit–Hartenberg and robot-dynamics framework</span> accepted at JAC-ECC 2026 for IEEE Xplore. Alongside these, I'm building reproducible benchmarks for <span class="hl2">continual-learning fault diagnosis</span> on industrial pump data.</p>
 </div>
 <div>
 <div class="focus-box">
@@ -740,6 +745,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 <!-- RESEARCH & PUBLICATIONS -->
 <section id="research">
 <div class="section-label">Research &amp; Publications</div>
+<div class="pub-list">
 <article class="pub-card fade-up">
 <div class="pub-meta">
 <span class="pub-venue">MedGU-26</span>
@@ -765,6 +771,39 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 </div>
 </article>
+<article class="pub-card fade-up">
+<div class="pub-meta">
+<span class="pub-venue alt">JAC-ECC 2026</span>
+<span class="pub-tag ok">Accepted</span>
+<span class="pub-tag">IEEE Xplore · To Appear</span>
+<span class="pub-date">14th International Japan-Africa Conference on Electronics, Communications and Computations</span>
+</div>
+<h3 class="pub-title">URDF2DT: Bridging Open-Source Robot Descriptions and Classical Kinematic Conventions</h3>
+<p class="pub-authors"><strong>Abdelrahman Ihab</strong>, Mohamed Ahmed Abdalfattah, Ahmed Asker · E-JUST &amp; Mansoura University</p>
+<div class="pub-grid">
+<div>
+<ul class="project-bullets" style="margin-top:0">
+<li>Open-source framework and native 3D desktop app that extracts a user-selected serial chain from a <strong style="color:var(--text);font-weight:500">URDF</strong> robot description and builds a valid <strong style="color:var(--text);font-weight:500">Standard Denavit–Hartenberg</strong> model, rejecting ill-conditioned near-parallel axes instead of approximating them.</li>
+<li>Lets engineers edit DH frames within the convention's geometric freedoms, automatically compensating neighbouring frames so the end-effector pose is preserved exactly.</li>
+<li>Maps link masses, centres of mass and inertia tensors into the DH frames and generates closed-form Euler–Lagrange dynamics, both symbolic and CasADi-based.</li>
+<li>Validated on six manipulators (UR5, Franka Panda, a SolidWorks-exported Quanser QArm, an RRPR SCARA and two teaching models), with forward-kinematics position errors at round-off level (≤ 4.07 × 10⁻¹³ m).</li>
+</ul>
+<div class="project-tech"><span class="tech-tag">URDF</span><span class="tech-tag">Denavit–Hartenberg</span><span class="tech-tag">Euler–Lagrange Dynamics</span><span class="tech-tag">CasADi</span><span class="tech-tag">Simscape Multibody</span><span class="tech-tag">Qt / VTK</span><span class="tech-tag">Python</span></div>
+<div class="pub-links"><a class="project-link" href="https://github.com/Abdelrahman-288/URDF2DT" rel="noopener" target="_blank">Code on GitHub ↗</a></div>
+</div>
+<div>
+<div class="pub-result">
+<div class="pub-result-n">550×</div>
+<div class="pub-result-l">Faster runtime evaluation of UR5 dynamics<br/>CasADi vs MATLAB Symbolic Math Toolbox</div>
+</div>
+<div class="pub-result">
+<div class="pub-result-n">&lt; 0.86%</div>
+<div class="pub-result-l">NRMSE of generated UR5 torques<br/>vs a Simscape Multibody model<br/>imported from the same URDF</div>
+</div>
+</div>
+</div>
+</article>
+</div>
 </section>
 <!-- EXPERIENCE (TIMELINE) -->
 <section id="experience">
@@ -1691,6 +1730,24 @@ const staggerIO=new IntersectionObserver(entries=>{
   });
 },{threshold:0.08,rootMargin:'0px 0px -20px 0px'});
 staggerEl.forEach(el=>staggerIO.observe(el));
+
+/* ============================================================
+   FADE-UP ELEMENTS (research cards, skills intro)
+   Without this observer .fade-up elements stay at opacity:0.
+   ============================================================ */
+const fadeEls=document.querySelectorAll('.fade-up');
+if('IntersectionObserver' in window){
+  const fadeIO=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting)return;
+      e.target.classList.add('vis');
+      fadeIO.unobserve(e.target);
+    });
+  },{threshold:0.08,rootMargin:'0px 0px -20px 0px'});
+  fadeEls.forEach(el=>fadeIO.observe(el));
+}else{
+  fadeEls.forEach(el=>el.classList.add('vis'));
+}
 
 /* ============================================================
    HAMBURGER
