@@ -7,6 +7,17 @@
 <meta content="#05080c" name="theme-color"/>
 <meta content="dark" name="color-scheme"/>
 <title>Abdelrahman Ihab — AI · CV · Cybersecurity · Robotics</title>
+<meta name="description" content="Abdelrahman Ihab — Computer Engineering student at E-JUST building AI, computer vision, cybersecurity and robotics systems. MATE ROV 2026 Pioneer champion and author of a MedGU-26 paper on GNSS spoofing detection."/>
+<meta name="author" content="Abdelrahman Ihab"/>
+<link rel="canonical" href="https://abdelrahman-288.github.io/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://abdelrahman-288.github.io/"/>
+<meta property="og:title" content="Abdelrahman Ihab — AI · Computer Vision · Cybersecurity · Robotics"/>
+<meta property="og:description" content="MATE ROV 2026 Pioneer champion, MedGU-26 author on deep-learning GNSS spoofing detection, and builder of RAG, vision, edge-AI and security systems."/>
+<meta property="og:image" content="https://abdelrahman-288.github.io/Awards/mate_rov_award.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2305080c'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23ff2233'%3EAI%3C/text%3E%3C/svg%3E"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Abdelrahman Ihab","url":"https://abdelrahman-288.github.io/","email":"mailto:abdelrahmanihab2882004@gmail.com","jobTitle":"Computer Vision / ML Engineer","affiliation":{"@type":"CollegeOrUniversity","name":"Egypt-Japan University of Science and Technology (E-JUST)"},"address":{"@type":"PostalAddress","addressLocality":"Alexandria","addressCountry":"EG"},"sameAs":["https://www.linkedin.com/in/abdelrahmanihab288","https://github.com/Abdelrahman-288"]}</script>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&amp;family=Syne:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -610,6 +621,40 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 .cert-preview-canvas[data-render-state="loading"]{opacity:.35;}
 .cert-preview-canvas[data-render-state="ready"]{opacity:1;}
 .cert-preview-canvas[data-render-state="error"]{display:none;}
+
+/* =============================================
+   RESEARCH & PUBLICATIONS — Nov 2026 update
+   ============================================= */
+.pub-card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:clamp(1.2rem,3.5vw,2.2rem);position:relative;overflow:hidden;transition:border-color .35s,box-shadow .35s,transform .35s;}
+.pub-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--blue));}
+.pub-card::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 100% 0%,rgba(79,195,247,.07),transparent 55%);pointer-events:none;}
+.pub-card:hover{border-color:rgba(255,34,51,.38);box-shadow:0 0 40px rgba(255,34,51,.09);transform:translateY(-3px);}
+.pub-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:1rem;}
+.pub-venue{font-family:var(--sans);font-weight:700;font-size:11px;color:#05080c;background:var(--accent);padding:3px 10px;border-radius:2px;letter-spacing:.06em;}
+.pub-tag{font-size:9px;color:var(--blue);background:rgba(79,195,247,.08);border:1px solid rgba(79,195,247,.25);padding:2px 8px;border-radius:2px;letter-spacing:.07em;text-transform:uppercase;}
+.pub-date{font-size:10px;color:var(--muted);letter-spacing:.08em;}
+.pub-title{font-family:var(--sans);font-weight:700;font-size:clamp(1.05rem,2.2vw,1.4rem);line-height:1.3;color:#fff;margin-bottom:.7rem;letter-spacing:-.01em;position:relative;z-index:1;}
+.pub-authors{font-size:11px;color:var(--muted2);margin-bottom:1.2rem;position:relative;z-index:1;}
+.pub-authors strong{color:var(--text);font-weight:500;}
+.pub-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;align-items:start;position:relative;z-index:1;}
+.pub-result{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:1.2rem;text-align:center;}
+.pub-result-n{font-family:var(--sans);font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--accent);line-height:1;}
+.pub-result-pm{font-size:12px;color:var(--muted2);margin-top:.3rem;}
+.pub-result-l{font-size:10px;color:var(--muted);margin-top:.6rem;line-height:1.55;letter-spacing:.04em;}
+.pub-note{font-size:10px;color:var(--muted);margin-top:1rem;line-height:1.6;}
+@media(max-width:768px){.pub-grid{grid-template-columns:1fr;gap:1.2rem;}}
+
+/* "Currently building" strip */
+.wip-head{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:2.4rem 0 1rem;display:flex;align-items:center;gap:10px;}
+.wip-head::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent);}
+.wip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.wip-card{display:block;text-decoration:none;background:var(--bg2);border:1px dashed var(--border2);border-radius:4px;padding:1rem 1.1rem;transition:border-color .25s,transform .25s;}
+.wip-card:hover{border-color:rgba(255,34,51,.45);transform:translateY(-3px);}
+.wip-status{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:.4rem;display:flex;align-items:center;gap:6px;}
+.wip-status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber);animation:pulseDot 2s ease infinite;}
+.wip-title{font-family:var(--sans);font-weight:600;font-size:.92rem;color:#fff;margin-bottom:.3rem;}
+.wip-desc{font-size:11px;color:var(--muted2);line-height:1.65;}
+@media(max-width:600px){.wip-grid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -619,6 +664,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 <a class="nav-logo" href="#hero"><span class="nav-logo-dot"></span>Abdelrahman</a>
 <ul class="nav-links" id="nav-links">
 <li><a href="#about">About</a></li>
+<li><a href="#research">Research</a></li>
 <li><a href="#experience">Experience</a></li>
 <li><a href="#skills">Skills</a></li>
 <li><a href="#projects">Projects</a></li>
@@ -650,9 +696,10 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 <span class="badge badge-r">Cybersecurity</span>
 <span class="badge badge-p">Robotics</span>
 <span class="badge badge-g">NLP / RAG</span>
+<span class="badge badge-a">Published · MedGU-26</span>
 </div>
 <div class="hero-cta">
-<a class="btn btn-primary" href="#about">View My Work</a>
+<a class="btn btn-primary" href="#projects">View My Work</a>
 <a class="btn btn-outline" href="#contact">Get in Touch</a>
 </div>
 <div class="scroll-hint">
@@ -670,6 +717,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 <p>I'm a <strong>fourth-year Computer Engineering student at E-JUST</strong> specializing in <span class="hl2">AI/ML</span>, <span class="hl2">Computer Vision</span>, <span class="hl2">Cybersecurity</span>, and <span class="hl2">Robotics</span>. I develop end-to-end systems spanning deep learning, NLP, retrieval-augmented generation, real-time vision, edge AI, and security.</p>
 <p>My experience includes <strong>5 industry internships</strong> across network administration, cybersecurity, and IT operations, plus intensive technical training with <strong>ITI, NTI/ITIDA, NVIDIA, IBM, Google, and Universal Robots Academy</strong>. I work primarily with Python, C/C++, PyTorch/TensorFlow, OpenCV, YOLO, Linux, FastAPI, FAISS, and modern LLM tooling.</p>
 <p>In 2026, I completed two consecutive ITI summer tracks in <span class="hl2">Network &amp; Cybersecurity</span> and <span class="hl2">Applied AI</span>. My recent work includes an end-to-end RAG customer-support system and a graduation project combining <strong>TinyML + Vision-Language Models</strong> for autonomous security patrol at the edge.</p>
+<p>On the research side, I co-authored a paper on <span class="hl2">deep-learning GNSS spoofing detection</span> that I presented at <strong>MedGU-26</strong> in Cairo (November 2026), and I'm building reproducible benchmarks for <span class="hl2">continual-learning fault diagnosis</span> on industrial pump data.</p>
 </div>
 <div>
 <div class="focus-box">
@@ -683,11 +731,40 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 <div class="stats-grid" style="margin-top:1.5rem;">
 <div class="stat"><div class="stat-n">1st</div><div class="stat-l">MATE ROV 2026 Pioneer</div></div>
 <div class="stat"><div class="stat-n">5</div><div class="stat-l">Industry Internships</div></div>
-<div class="stat"><div class="stat-n">24K+</div><div class="stat-l">RAG Knowledge Entries</div></div>
-<div class="stat"><div class="stat-n">99.8%</div><div class="stat-l">Intent Classification</div></div>
+<div class="stat"><div class="stat-n">99.46%</div><div class="stat-l">GNSS Spoofing Detection · MedGU-26</div></div>
+<div class="stat"><div class="stat-n">20</div><div class="stat-l">Licenses &amp; Certifications</div></div>
 </div>
 </div>
 </div>
+</section>
+<!-- RESEARCH & PUBLICATIONS -->
+<section id="research">
+<div class="section-label">Research &amp; Publications</div>
+<article class="pub-card fade-up">
+<div class="pub-meta">
+<span class="pub-venue">MedGU-26</span>
+<span class="pub-tag">Conference Paper</span>
+<span class="pub-tag">Springer Proceedings</span>
+<span class="pub-date">Presented Nov 8–11, 2026 · Cairo, Egypt</span>
+</div>
+<h3 class="pub-title">Cascaded Attention Pooling in TCN–Transformer and TCN–BiLSTM Architectures for GNSS Spoofing Classification</h3>
+<p class="pub-authors"><strong>Abdelrahman Ihab</strong>, Youssef Menisy, Mariam Wassim, Islam Fathy, Abdelrahman Badr · Supervised by Dr. Ahmed Gomaa · Egypt-Japan University of Science and Technology (E-JUST)</p>
+<div class="pub-grid">
+<div>
+<ul class="project-bullets" style="margin-top:0">
+<li>Proposed two hybrid deep-learning architectures that pair <strong style="color:var(--text);font-weight:500">Temporal Convolutional Networks</strong> with Transformer and Bidirectional LSTM encoders, using cascaded attention pooling to focus on the temporal patterns that reveal spoofed GNSS signals.</li>
+<li>Trained and evaluated on the <strong style="color:var(--text);font-weight:500">Texas Spoofing Test Battery (TexBat)</strong>, reporting the mean and spread over 30 random seeds rather than a single best run.</li>
+<li>Presented at the Mediterranean Geosciences Union Annual Meeting (MedGU-26); the paper appears in the Springer conference proceedings.</li>
+</ul>
+<div class="project-tech"><span class="tech-tag">TCN</span><span class="tech-tag">Transformer</span><span class="tech-tag">BiLSTM</span><span class="tech-tag">Attention Pooling</span><span class="tech-tag">GNSS Security</span><span class="tech-tag">TexBat</span><span class="tech-tag">Time-Series Classification</span></div>
+</div>
+<div class="pub-result">
+<div class="pub-result-n">99.464%</div>
+<div class="pub-result-pm">± 0.227</div>
+<div class="pub-result-l">Mean classification accuracy<br/>TCN–Transformer–Attention<br/>across 30 random seeds</div>
+</div>
+</div>
+</article>
 </section>
 <!-- EXPERIENCE (TIMELINE) -->
 <section id="experience">
@@ -908,6 +985,39 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 <span class="tech-tag">Python 3.11</span><span class="tech-tag">FastAPI</span><span class="tech-tag">Next.js</span><span class="tech-tag">TypeScript</span><span class="tech-tag">React</span><span class="tech-tag">ChromaDB</span><span class="tech-tag">Sentence-Transformers</span><span class="tech-tag">Cross-Encoder Reranking</span><span class="tech-tag">Ollama</span><span class="tech-tag">Gemma 3</span><span class="tech-tag">CUDA</span>
 </div>
 </div>
+<!-- ESP CONTINUAL LEARNING BENCHMARK -->
+<div class="project-card">
+<div class="project-header">
+<div>
+<span class="project-badge">📈 Research · Continual Learning · Industrial AI</span>
+<h3 class="project-title">ESP Continual-Learning Fault-Diagnosis Benchmark</h3>
+</div>
+<div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/esp-multiparadigm-benchmark" rel="noopener" target="_blank">GitHub ↗</a></div>
+</div>
+<ul class="project-bullets">
+<li>Built a leakage-free, reproducible benchmark for class-incremental fault diagnosis in Electrical Submersible Pumps on the ESPset vibration dataset, where the rarest fault is outnumbered <span class="project-metric">68.6 : 1</span>.</li>
+<li>Implemented and compared <span class="project-metric">21 continual-learning strategies</span>, from replay and regularisation baselines (ER, iCaRL, DER++, LwF, EWC) to recent published methods adapted to this setting, plus imbalance fixes such as LDAM-DRW, Focal loss and Balanced Softmax.</li>
+<li>Used pump-isolated Group K-Fold splits and tracked macro-F1, balanced accuracy, forgetting and per-fault recall with bootstrap confidence intervals. iCaRL + LDAM gave the best trade-off (<span class="project-metric">73% misalignment recall</span>), while EWC-style methods collapsed under the imbalance.</li>
+<li>Made every result reproducible: <span class="project-metric">107 registered runs</span> with SHA-256-hashed splits, YAML experiment grids, 40 unit tests and auto-generated LaTeX tables and reports.</li>
+</ul>
+<div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">Continual Learning</span><span class="tech-tag">MLP · Conv1D · Transformer</span><span class="tech-tag">Class Imbalance</span><span class="tech-tag">Pytest</span><span class="tech-tag">Reproducible Research</span></div>
+</div>
+<!-- URDF2DT -->
+<div class="project-card">
+<div class="project-header">
+<div>
+<span class="project-badge">🦾 Robotics · Kinematics · Desktop App</span>
+<h3 class="project-title">URDF2DT — Constraint-Aware DH Frame Editor</h3>
+</div>
+<div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/URDF2DT" rel="noopener" target="_blank">GitHub ↗</a></div>
+</div>
+<ul class="project-bullets">
+<li>Built a tool that turns a robot's URDF into a Standard Denavit–Hartenberg model automatically, then lets engineers make constrained frame edits while forward kinematics is re-checked against the original robot.</li>
+<li>Classifies each frame's geometry, reports its local freedoms and explicitly rejects ill-conditioned (near-parallel) cases instead of silently falling back.</li>
+<li>Shipped a native Qt/VTK desktop app with live joint sliders, 3D meshes and an FK calculator, plus a CLI, Jupyter walkthroughs (UR5, SCARA) and a Windows release candidate, with CI running pytest and mypy on Linux and Windows.</li>
+</ul>
+<div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">URDF</span><span class="tech-tag">DH Parameters</span><span class="tech-tag">CasADi</span><span class="tech-tag">Qt</span><span class="tech-tag">VTK / PyVista</span><span class="tech-tag">GitHub Actions</span><span class="tech-tag">mypy</span></div>
+</div>
 <!-- MATE ROV -->
 <div class="project-card">
 <div class="project-header">
@@ -951,9 +1061,41 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </ul>
 <div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">TensorFlow</span><span class="tech-tag">CNN</span><span class="tech-tag">BiLSTM</span><span class="tech-tag">Ghidra</span><span class="tech-tag">pefile</span><span class="tech-tag">Streamlit</span><span class="tech-tag">Grad-CAM</span><span class="tech-tag">NumPy</span><span class="tech-tag">Pandas</span></div>
 </div>
+<!-- NEUROFUSION -->
+<div class="project-card">
+<div class="project-header">
+<div>
+<span class="project-badge">🧠 Medical Imaging · Research Platform</span>
+<h3 class="project-title">NeuroFusion — Brain Imaging Research Platform</h3>
+</div>
+<div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/NeuroFusion" rel="noopener" target="_blank">GitHub ↗</a></div>
+</div>
+<p class="project-subnote">Research-only software · not a clinical tool</p>
+<ul class="project-bullets">
+<li>Built a local research platform for brain MRI and EEG models: a validated data layer (NIfTI shape, geometry and mask checks, patient-level splits, duplicate and leakage audits) and a full-cohort 3D segmentation training pipeline.</li>
+<li>Trained a four-class brain-tumour classifier and a 2D tumour segmenter on BRISC (<span class="project-metric">validation Dice 0.67</span>), along with a DWI stroke-lesion baseline on ISLES and a documented DWI/ADC fusion experiment.</li>
+<li>Delivered a local upload-and-predict web viewer with interactive overlays, background jobs, input-quality checks, human-review notes and exportable HTML/JSON research reports.</li>
+</ul>
+<div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">PyTorch</span><span class="tech-tag">CUDA</span><span class="tech-tag">3D Segmentation</span><span class="tech-tag">NIfTI</span><span class="tech-tag">MRI · EEG</span><span class="tech-tag">Pytest</span></div>
+</div>
+<!-- ROBOTIC CONVEYOR -->
+<div class="project-card">
+<div class="project-header">
+<div>
+<span class="project-badge">🏭 Robotics · Industrial Automation</span>
+<h3 class="project-title">Robotic Conveyor Sorting System</h3>
+</div>
+<div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/robotic-conveyor-sorting-system" rel="noopener" target="_blank">GitHub ↗</a></div>
+</div>
+<ul class="project-bullets">
+<li>Simulated an industrial sorting cell in CoppeliaSim: a 6-DOF robotic arm, a conveyor and sensors, coordinated through ROS.</li>
+<li>Wrote custom ROS nodes, services and messages, and implemented Jacobian-based control of the arm.</li>
+</ul>
+<div class="project-tech"><span class="tech-tag">ROS</span><span class="tech-tag">CoppeliaSim</span><span class="tech-tag">6-DOF Manipulator</span><span class="tech-tag">Jacobian Control</span><span class="tech-tag">Python</span></div>
+</div>
 <!-- TENNIS -->
 <div class="project-card">
-<div class="project-header"><div><span class="project-badge">🎾 Computer Vision · Sports Analytics</span><h3 class="project-title">Tennis Match Analytics</h3></div><div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/Tennis-Analysis" rel="noopener" target="_blank">GitHub ↗</a></div></div>
+<div class="project-header"><div><span class="project-badge">🎾 Computer Vision · Sports Analytics</span><h3 class="project-title">Tennis Match Analytics</h3></div></div>
 <ul class="project-bullets">
 <li>Fine-tuned YOLOv8 for player and ball detection on fixed-camera video, improving ball detection Average Precision (AP) by <span class="project-metric">18% over baseline</span>.</li>
 <li>Applied homography-based court mapping and trajectory interpolation, achieving <span class="project-metric">93.31% accuracy</span> on computed match statistics.</li>
@@ -963,7 +1105,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 <!-- FACE DETECTION -->
 <div class="project-card">
-<div class="project-header"><div><span class="project-badge">👁️ Transfer Learning · Computer Vision</span><h3 class="project-title">Deep Face Detection System</h3></div><div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/Deep_Face_Detection_Project" rel="noopener" target="_blank">GitHub ↗</a></div></div>
+<div class="project-header"><div><span class="project-badge">👁️ Transfer Learning · Computer Vision</span><h3 class="project-title">Deep Face Detection System</h3></div></div>
 <ul class="project-bullets">
 <li>Built a custom face detector by fine-tuning a pretrained VGG16 backbone with bounding-box regression and binary classification heads for face localization.</li>
 <li>Created and annotated a custom dataset using OpenCV and LabelMe with VOC and COCO export pipelines.</li>
@@ -981,6 +1123,19 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </ul>
 <div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">Scikit-learn</span><span class="tech-tag">Pandas</span><span class="tech-tag">NumPy</span><span class="tech-tag">Matplotlib</span><span class="tech-tag">Seaborn</span><span class="tech-tag">Streamlit</span></div>
 </div>
+</div>
+<div class="wip-head">Currently building</div>
+<div class="wip-grid">
+<a class="wip-card" href="https://github.com/Abdelrahman-288/Enveda-CASMI-2026---Molecule-ID-From-Mass-Spectra" rel="noopener" target="_blank">
+<div class="wip-status">In progress · Kaggle</div>
+<div class="wip-title">Enveda CASMI 2026 — Molecule ID from Mass Spectra ↗</div>
+<div class="wip-desc">A retrieval and reranking system that identifies small-molecule structures from tandem mass spectra, returning the top 25 candidate SMILES per molecule and optimised for MRR@25.</div>
+</a>
+<a class="wip-card" href="https://github.com/Abdelrahman-288/Rubiks-Ai" rel="noopener" target="_blank">
+<div class="wip-status">In progress</div>
+<div class="wip-title">Rubik's AI — Real-Time Cube Solver &amp; Tutor ↗</div>
+<div class="wip-desc">Reads a physical cube's state from a camera, solves it with the deterministic Kociemba algorithm, and guides you through the solve with a synced 3D model and an LLM tutor. React, TypeScript and FastAPI.</div>
+</a>
 </div>
 </section>
 <!-- AWARDS -->
@@ -1346,18 +1501,16 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 </div>
 </div>
-</div></section>
+</section>
 <!-- RESUME -->
 <section id="resume">
 <div class="section-label">Resume</div>
 <div class="resume-card">
 <div class="resume-updated">Last updated: September 2026</div>
 <div class="resume-headline">Download My Resume</div>
-<a class="resume-btn" download="" href="CV/Abdelrahman_General_CV.pdf">⬇ Download General CV</a>
+<a class="resume-btn" download="Abdelrahman_Ihab_CV.pdf" href="CV/Abdelrahman_Ihab_CV.pdf">⬇ Download CV (PDF)</a>
 <div style="display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap;justify-content:center;font-size:11px;color:var(--muted2);">
-<a download="" href="CV/Abdelrahman_AI_ML_CV.pdf" style="color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue);">AI/ML Version</a>
-<a download="" href="CV/Abdelrahman_Cybersecurity_CV.pdf" style="color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent);">Cybersecurity Version</a>
-<a download="" href="CV/Abdelrahman_Robotics_CV.pdf" style="color:var(--green);text-decoration:none;border-bottom:1px solid var(--green);">Robotics Version</a>
+<a href="CV/Abdelrahman_Ihab_CV.pdf" rel="noopener" target="_blank" style="color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue);">View in browser</a>
 </div>
 </div>
 </section>
@@ -1374,18 +1527,20 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 <span class="ci">✉</span>
 <span>abdelrahmanihab2882004@gmail.com</span>
 </a>
-<a class="contact-link" href="https://linkedin.com/in/abdelrahman-ihab" target="_blank">
+<a class="contact-link" href="https://www.linkedin.com/in/abdelrahmanihab288" rel="noopener" target="_blank">
 <span class="ci">in</span>
-<span>linkedin.com/in/abdelrahman-ihab</span>
+<span>linkedin.com/in/abdelrahmanihab288</span>
+<span class="cl-label">LinkedIn</span>
 </a>
-<a class="contact-link" href="https://github.com/Abdelrahman-288" target="_blank">
+<a class="contact-link" href="https://github.com/Abdelrahman-288" rel="noopener" target="_blank">
 <span class="ci">◆</span>
 <span>github.com/Abdelrahman-288</span>
+<span class="cl-label">GitHub</span>
 </a>
-<a class="contact-link" href="https://abdelrahman-portfolio.com" target="_blank">
-<span class="ci">→</span>
-<span>abdelrahman-portfolio.com</span>
-<span class="cl-label">Portfolio</span>
+<a class="contact-link" download="Abdelrahman_Ihab_CV.pdf" href="CV/Abdelrahman_Ihab_CV.pdf">
+<span class="ci">↓</span>
+<span>Download my CV</span>
+<span class="cl-label">PDF</span>
 </a>
 </div>
 </div>
