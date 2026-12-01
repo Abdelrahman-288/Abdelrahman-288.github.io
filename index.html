@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://abdelrahman-288.github.io/"/>
 <meta property="og:title" content="Abdelrahman Ihab — AI · Computer Vision · Cybersecurity · Robotics"/>
 <meta property="og:description" content="MATE ROV 2026 Pioneer champion, MedGU-26 author on deep-learning GNSS spoofing detection, and builder of RAG, vision, edge-AI and security systems."/>
-<meta property="og:image" content="https://abdelrahman-288.github.io/Awards/mate_rov_award.jpg"/>
+<meta property="og:image" content="https://abdelrahman-288.github.io/og.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2305080c'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23ff2233'%3EAI%3C/text%3E%3C/svg%3E"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Abdelrahman Ihab","url":"https://abdelrahman-288.github.io/","email":"mailto:abdelrahmanihab2882004@gmail.com","jobTitle":"Computer Vision / ML Engineer","affiliation":{"@type":"CollegeOrUniversity","name":"Egypt-Japan University of Science and Technology (E-JUST)"},"address":{"@type":"PostalAddress","addressLocality":"Alexandria","addressCountry":"EG"},"sameAs":["https://www.linkedin.com/in/abdelrahmanihab288","https://github.com/Abdelrahman-288"]}</script>
@@ -643,6 +643,47 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 .pub-links{display:flex;gap:7px;flex-wrap:wrap;margin-top:1rem;}
 
 /* "Currently building" strip */
+
+/* ===== Motion system: one easing, 150-400ms, transform + opacity only ===== */
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+.fade-up,.stagger>*,.section-label,.tl-item{transform:translateY(8px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.fade-up.vis,.stagger.vis>*,.section-label.vis,.tl-item.vis{transform:none}
+.tl-item::before{transition:background-color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+.tl-connector{display:none}
+.timeline-wrap::after{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--accent);transform:scaleY(var(--tl,0));transform-origin:top;pointer-events:none}
+/* hover: border brightens, nothing moves */
+.project-card,.tl-card,.contact-link,.stat,.cert-img-card,.skill-card,.award-card{transition:border-color .25s var(--ease),background-color .25s var(--ease)}
+.project-card:hover,.tl-item:hover .tl-card,.contact-link:hover{transform:none;box-shadow:none}
+.stat:hover,.cert-img-card:hover,.skill-card:hover,.btn-outline:hover{box-shadow:none}
+.project-card::before{transition:transform .3s var(--ease)}
+.contact-link::before{width:100%;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.contact-link:hover::before{width:100%;transform:scaleX(1)}
+/* images zoom 3% inside their frame */
+.slide img,.cert-preview-img{transition:transform .4s var(--ease)}
+.award-card:hover .slide.active img,.cert-img-card:hover .cert-preview-img{transform:scale(1.03)}
+.slideshow,.cert-thumb{overflow:hidden}
+/* nav: underline on hover, one sliding indicator for the active section */
+.nav-links{position:relative}
+.nav-links a::after{width:100%;transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.nav-links a:hover::after{width:100%;transform:scaleX(1)}
+.nav-links a.active::after{transform:scaleX(0)}
+.nav-ind{position:absolute;left:0;bottom:0;width:100px;height:1px;background:var(--accent);list-style:none;pointer-events:none;transform-origin:left;transform:translateX(var(--x,0)) scaleX(var(--w,0));opacity:0;transition:transform .35s var(--ease),opacity .2s var(--ease)}
+.nav-ind.on{opacity:1}
+.nav-cv{font-size:10px;color:var(--text);text-decoration:none;border:1px solid var(--border2);padding:6px 12px;border-radius:2px;white-space:nowrap;transition:border-color .2s var(--ease),color .2s var(--ease)}
+.nav-cv:hover{border-color:var(--accent);color:#fff}
+@media(max-width:1050px){.nav-ind{display:none}}
+@media(max-width:600px){.nav-cv{display:none}}
+/* contact: copy email */
+.email-row{display:flex;gap:8px}
+.email-row .contact-link{flex:1;min-width:0}
+.copy-email{font-family:var(--mono);font-size:10px;color:var(--muted2);background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:0 14px;cursor:pointer;white-space:nowrap;transition:border-color .2s var(--ease),color .2s var(--ease)}
+.copy-email:hover{border-color:var(--accent);color:var(--text)}
+.copy-email:focus-visible,.nav-cv:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+  .fade-up,.stagger>*,.section-label,.tl-item{opacity:1;transform:none}
+  .timeline-wrap::after{transform:none}
+  .award-card:hover .slide.active img,.cert-img-card:hover .cert-preview-img{transform:none}
+}
 </style>
 </head>
 <body>
@@ -659,8 +700,10 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 <li><a href="#certifications">Certs</a></li>
 <li><a href="#resume">Resume</a></li>
 <li><a href="#contact">Contact</a></li>
+<li class="nav-ind" aria-hidden="true"></li>
 </ul>
 <div style="display:flex;align-items:center;gap:1rem">
+<a class="nav-cv" href="CV/Abdelrahman_Ihab_CV.pdf" download="Abdelrahman_Ihab_CV.pdf">Download CV</a>
 <div class="nav-status"><span class="nav-status-dot"></span><span class="ns-text">Available for internships</span></div>
 <button aria-controls="nav-links" aria-expanded="false" aria-label="menu" class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
 </div>
@@ -1164,16 +1207,16 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 <div class="award-card">
 <div class="slideshow" id="rov-slideshow">
 <div class="slide active">
-<img alt="MATE ROV Competition" src="Awards/mate_rov_competition.jpg"/>
+<img alt="MATE ROV Competition" src="Awards/mate_rov_competition.webp" loading="lazy" decoding="async"/>
 </div>
 <div class="slide">
-<img alt="Award Ceremony" src="Awards/mate_rov_award.jpg"/>
+<img alt="Award Ceremony" src="Awards/mate_rov_award.webp" loading="lazy" decoding="async"/>
 </div>
 <div class="slide">
-<img alt="ROV Build" src="Awards/vortrex_team_members.jpg"/>
+<img alt="ROV Build" src="Awards/vortrex_team_members.webp" loading="lazy" decoding="async"/>
 </div>
 <div class="slide">
-<img alt="ROV Build" src="Awards/Cert.jpg"/>
+<img alt="ROV Build" src="Awards/Cert.webp" loading="lazy" decoding="async"/>
 </div>
 <button class="slide-arrow prev" onclick="changeSlide('rov-slideshow',-1)">‹</button>
 <button class="slide-arrow next" onclick="changeSlide('rov-slideshow',1)">›</button>
@@ -1219,7 +1262,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 <div class="cert-img-grid">
 <div class="cert-img-card cert-featured" onclick="openCertModal('deepseek-spec','DeepSeek in Practice','Packt · Coursera Specialization','Sep 2, 2026','Certifications/DeepSeek in Practice.pdf','', 'https://coursera.org/verify/specialization/2FGO2HWGZU9G')">
-<div class="cert-thumb"><img alt="DeepSeek in Practice certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/deepseek-in-practice.jpg"/>
+<div class="cert-thumb"><img alt="DeepSeek in Practice certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/deepseek-in-practice.webp"/>
 
 <div class="cert-fallback"><div class="cert-fallback-mark">PACKT</div><div class="cert-fallback-label">DeepSeek in Practice</div></div>
 <span class="cert-type-badge">PDF</span>
@@ -1232,7 +1275,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 </div>
 <div class="cert-img-card" onclick="openCertModal('deepseek-found','Foundations of DeepSeek: Architecture, Reasoning &amp; Prompting','Packt · Coursera','Aug 12, 2026','Certifications/Foundations of DeepSeek.pdf','', 'https://coursera.org/verify/FI1C0UGT2T91')">
-<div class="cert-thumb"><img alt="Foundations of DeepSeek: Architecture, Reasoning &amp; Prompting certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/foundations-of-deepseek.jpg"/>
+<div class="cert-thumb"><img alt="Foundations of DeepSeek: Architecture, Reasoning &amp; Prompting certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/foundations-of-deepseek.webp"/>
 
 <div class="cert-fallback"><div class="cert-fallback-mark">PACKT</div><div class="cert-fallback-label">Foundations of DeepSeek: Architecture, Reasoning &amp; Prompting</div></div>
 <span class="cert-type-badge">PDF</span>
@@ -1245,7 +1288,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 </div>
 <div class="cert-img-card" onclick="openCertModal('deepseek-applied','Applied DeepSeek: Building Intelligent Systems','Packt · Coursera','Sep 2, 2026','Certifications/Applied DeepSeek.pdf','', 'https://coursera.org/verify/MIFTL5VV77ND')">
-<div class="cert-thumb"><img alt="Applied DeepSeek: Building Intelligent Systems certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/applied-deepseek.jpg"/>
+<div class="cert-thumb"><img alt="Applied DeepSeek: Building Intelligent Systems certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/applied-deepseek.webp"/>
 
 <div class="cert-fallback"><div class="cert-fallback-mark">PACKT</div><div class="cert-fallback-label">Applied DeepSeek: Building Intelligent Systems</div></div>
 <span class="cert-type-badge">PDF</span>
@@ -1258,7 +1301,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 </div>
 <div class="cert-img-card" onclick="openCertModal('deepseek-advanced','Advanced DeepSeek: Fine-Tuning, Optimization, and Deployment','Packt · Coursera','Sep 2, 2026','Certifications/Advanced DeepSeek.pdf','', 'https://coursera.org/verify/2IBLDCVZXHGA')">
-<div class="cert-thumb"><img alt="Advanced DeepSeek: Fine-Tuning, Optimization, and Deployment certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/advanced-deepseek.jpg"/>
+<div class="cert-thumb"><img alt="Advanced DeepSeek: Fine-Tuning, Optimization, and Deployment certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/advanced-deepseek.webp"/>
 
 <div class="cert-fallback"><div class="cert-fallback-mark">PACKT</div><div class="cert-fallback-label">Advanced DeepSeek: Fine-Tuning, Optimization, and Deployment</div></div>
 <span class="cert-type-badge">PDF</span>
@@ -1280,7 +1323,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 <div class="cert-img-grid">
 <div class="cert-img-card" onclick="openCertModal('nvidia-llm','Building LLM Applications with Prompt Engineering','NVIDIA · ITI AI Program','2025','Certifications/Building LLM.pdf','', '')">
-<div class="cert-thumb"><img alt="Building LLM Applications with Prompt Engineering certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/building-llm.jpg"/>
+<div class="cert-thumb"><img alt="Building LLM Applications with Prompt Engineering certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/building-llm.webp"/>
 <div class="cert-fallback"><div class="cert-fallback-mark">NVIDIA</div><div class="cert-fallback-label">Building LLM Applications with Prompt Engineering</div></div>
 <span class="cert-type-badge">PDF</span>
 <div class="cert-overlay">View Certificate</div>
@@ -1292,7 +1335,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 </div>
 <div class="cert-img-card" onclick="openCertModal('nvidia-ai4all','AI for All: From Basics to Generative AI','NVIDIA · ITI AI Program','2025','Certifications/AI for ALL.pdf','', '')">
-<div class="cert-thumb"><img alt="AI for All: From Basics to Generative AI certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/ai-for-all.jpg"/>
+<div class="cert-thumb"><img alt="AI for All: From Basics to Generative AI certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/ai-for-all.webp"/>
 <div class="cert-fallback"><div class="cert-fallback-mark">NVIDIA</div><div class="cert-fallback-label">AI for All: From Basics to Generative AI</div></div>
 <span class="cert-type-badge">PDF</span>
 <div class="cert-overlay">View Certificate</div>
@@ -1304,7 +1347,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 </div>
 <div class="cert-img-card" onclick="openCertModal('sprints-ml','AI &amp; Machine Learning Foundations','Sprints · 40 hours','Aug 2025','Certifications/Sprints_AI_ML_Foundations.pdf','', '')">
-<div class="cert-thumb"><img alt="AI &amp; Machine Learning Foundations certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/sprints-ai-ml-foundations.jpg"/>
+<div class="cert-thumb"><img alt="AI &amp; Machine Learning Foundations certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/sprints-ai-ml-foundations.webp"/>
 <div class="cert-fallback"><div class="cert-fallback-mark">SPRINTS</div><div class="cert-fallback-label">AI &amp; Machine Learning Foundations</div></div>
 <span class="cert-type-badge">PDF</span>
 <div class="cert-overlay">View Certificate</div>
@@ -1326,7 +1369,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 <div class="cert-img-grid">
 <div class="cert-img-card" onclick="openCertModal('google-sec-found','Foundations of Cybersecurity','Google · Coursera','Mar 7, 2026','Certifications/1.Foundations of Cybersecurity.pdf','', 'https://coursera.org/verify/GFZSM63NS4JW')">
-<div class="cert-thumb"><img alt="Foundations of Cybersecurity certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/1-foundations-of-cybersecurity.jpg"/>
+<div class="cert-thumb"><img alt="Foundations of Cybersecurity certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/1-foundations-of-cybersecurity.webp"/>
 
 <div class="cert-fallback"><div class="cert-fallback-mark">GOOGLE</div><div class="cert-fallback-label">Foundations of Cybersecurity</div></div>
 <span class="cert-type-badge">PDF</span>
@@ -1339,7 +1382,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 </div>
 <div class="cert-img-card" onclick="openCertModal('google-sec-play','Play It Safe: Manage Security Risks','Google · Coursera','May 2, 2026','Certifications/2.Play It Safe.pdf','', 'https://coursera.org/verify/GAYFE3PS19GB')">
-<div class="cert-thumb"><img alt="Play It Safe: Manage Security Risks certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/2-play-it-safe.jpg"/>
+<div class="cert-thumb"><img alt="Play It Safe: Manage Security Risks certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/2-play-it-safe.webp"/>
 
 <div class="cert-fallback"><div class="cert-fallback-mark">GOOGLE</div><div class="cert-fallback-label">Play It Safe: Manage Security Risks</div></div>
 <span class="cert-type-badge">PDF</span>
@@ -1352,7 +1395,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 </div>
 <div class="cert-img-card" onclick="openCertModal('google-sec-assets','Assets, Threats, and Vulnerabilities','Google · Coursera','Jun 5, 2026','Certifications/5.Assets, Threats, and Vulnerabilities.pdf','', 'https://coursera.org/verify/JD3GL7Y350I1')">
-<div class="cert-thumb"><img alt="Assets, Threats, and Vulnerabilities certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/5-assets-threats-and-vulnerabilities.jpg"/>
+<div class="cert-thumb"><img alt="Assets, Threats, and Vulnerabilities certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/5-assets-threats-and-vulnerabilities.webp"/>
 
 <div class="cert-fallback"><div class="cert-fallback-mark">GOOGLE</div><div class="cert-fallback-label">Assets, Threats, and Vulnerabilities</div></div>
 <span class="cert-type-badge">PDF</span>
@@ -1365,7 +1408,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 </div>
 <div class="cert-img-card" onclick="openCertModal('google-sec-connect','Connect and Protect: Networks and Network Security','Google · Coursera','Aug 16, 2026','Certifications/3.Connect and Protect.pdf','', 'https://coursera.org/verify/BM572E48LLOS')">
-<div class="cert-thumb"><img alt="Connect and Protect: Networks and Network Security certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/3-connect-and-protect.jpg"/>
+<div class="cert-thumb"><img alt="Connect and Protect: Networks and Network Security certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/3-connect-and-protect.webp"/>
 
 <div class="cert-fallback"><div class="cert-fallback-mark">GOOGLE</div><div class="cert-fallback-label">Connect and Protect: Networks and Network Security</div></div>
 <span class="cert-type-badge">PDF</span>
@@ -1378,7 +1421,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 </div>
 <div class="cert-img-card" onclick="openCertModal('google-sec-alarm','Sound the Alarm: Detection and Response','Google · Coursera','Aug 20, 2026','Certifications/6.Sound the Alaram.pdf','', 'https://coursera.org/verify/530U2O7DLVLX')">
-<div class="cert-thumb"><img alt="Sound the Alarm: Detection and Response certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/6-sound-the-alaram.jpg"/>
+<div class="cert-thumb"><img alt="Sound the Alarm: Detection and Response certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/6-sound-the-alaram.webp"/>
 
 <div class="cert-fallback"><div class="cert-fallback-mark">GOOGLE</div><div class="cert-fallback-label">Sound the Alarm: Detection and Response</div></div>
 <span class="cert-type-badge">PDF</span>
@@ -1391,7 +1434,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 </div>
 <div class="cert-img-card" onclick="openCertModal('google-sec-work','Put It to Work: Prepare for Cybersecurity Jobs','Google · Coursera','Aug 31, 2026','Certifications/8.Put It to Work.pdf','', 'https://coursera.org/verify/PL3UOT6ZQLAD')">
-<div class="cert-thumb"><img alt="Put It to Work: Prepare for Cybersecurity Jobs certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/8-put-it-to-work.jpg"/>
+<div class="cert-thumb"><img alt="Put It to Work: Prepare for Cybersecurity Jobs certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/8-put-it-to-work.webp"/>
 
 <div class="cert-fallback"><div class="cert-fallback-mark">GOOGLE</div><div class="cert-fallback-label">Put It to Work: Prepare for Cybersecurity Jobs</div></div>
 <span class="cert-type-badge">PDF</span>
@@ -1404,7 +1447,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 </div>
 <div class="cert-img-card" onclick="openCertModal('google-job-ai','Accelerate Your Job Search with AI','Google · Coursera','May 3, 2026','Certifications/9.Accelerate Your Job Search with AI.pdf','', 'https://coursera.org/verify/F4QC36OWS316')">
-<div class="cert-thumb"><img alt="Accelerate Your Job Search with AI certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/9-accelerate-your-job-search-with-ai.jpg"/>
+<div class="cert-thumb"><img alt="Accelerate Your Job Search with AI certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/9-accelerate-your-job-search-with-ai.webp"/>
 
 <div class="cert-fallback"><div class="cert-fallback-mark">GOOGLE</div><div class="cert-fallback-label">Accelerate Your Job Search with AI</div></div>
 <span class="cert-type-badge">PDF</span>
@@ -1426,7 +1469,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 <div class="cert-img-grid">
 <div class="cert-img-card" onclick="openCertModal('fortinet','Fortinet Cybersecurity Program — 93%','NTI · ITIDA · 120 hours','Sep 2025','Certifications/Fortinet_Cybersecurity_Program.pdf','', '')">
-<div class="cert-thumb"><img alt="Fortinet Cybersecurity Program — 93% certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/fortinet-cybersecurity-program.jpg"/>
+<div class="cert-thumb"><img alt="Fortinet Cybersecurity Program — 93% certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/fortinet-cybersecurity-program.webp"/>
 <div class="cert-fallback"><div class="cert-fallback-mark">FORTINET</div><div class="cert-fallback-label">Fortinet Cybersecurity Program — 93%</div></div>
 <span class="cert-type-badge">PDF</span>
 <div class="cert-overlay">View Certificate</div>
@@ -1438,7 +1481,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 </div>
 <div class="cert-img-card" onclick="openCertModal('ibm-cyber','IBM SkillsBuild Cybersecurity Certificate','IBM SkillsBuild · 60+ hours','Aug 2025','Certifications/IBM_Cyber.pdf','', '')">
-<div class="cert-thumb"><img alt="IBM SkillsBuild Cybersecurity Certificate certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/ibm-cyber.jpg"/>
+<div class="cert-thumb"><img alt="IBM SkillsBuild Cybersecurity Certificate certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/ibm-cyber.webp"/>
 <div class="cert-fallback"><div class="cert-fallback-mark">IBM</div><div class="cert-fallback-label">IBM SkillsBuild Cybersecurity Certificate</div></div>
 <span class="cert-type-badge">PDF</span>
 <div class="cert-overlay">View Certificate</div>
@@ -1459,7 +1502,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 <div class="cert-img-grid">
 <div class="cert-img-card" onclick="openCertModal('huawei-hccda','HCCDA-Tech Essentials Course','Huawei ICT Academy','Aug 24, 2026','Certifications/HCCDA-Tech Essentials Course.png','', '')">
-<div class="cert-thumb"><img alt="HCCDA-Tech Essentials Course certificate preview" class="cert-preview-img" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/hccda-tech-essentials-course.jpg"/>
+<div class="cert-thumb"><img alt="HCCDA-Tech Essentials Course certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/hccda-tech-essentials-course.webp"/>
 
 <div class="cert-fallback"><div class="cert-fallback-mark">HUAWEI</div><div class="cert-fallback-label">HCCDA-Tech Essentials Course</div></div>
 <span class="cert-type-badge">IMAGE</span>
@@ -1472,7 +1515,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 </div>
 <div class="cert-img-card" onclick="openCertModal('ibm-linux','Hands-on Introduction to Linux Commands and Shell Scripting','IBM · Coursera','Feb 10, 2026','Certifications/Hands-on Introduction to Linux Commands and Shell Scripting.pdf','', 'https://coursera.org/verify/WQL2VYX5IW1V')">
-<div class="cert-thumb"><img alt="Hands-on Introduction to Linux Commands and Shell Scripting certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/hands-on-introduction-to-linux-commands-and-shell-scripting.jpg"/>
+<div class="cert-thumb"><img alt="Hands-on Introduction to Linux Commands and Shell Scripting certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/hands-on-introduction-to-linux-commands-and-shell-scripting.webp"/>
 
 <div class="cert-fallback"><div class="cert-fallback-mark">IBM</div><div class="cert-fallback-label">Hands-on Introduction to Linux Commands and Shell Scripting</div></div>
 <span class="cert-type-badge">PDF</span>
@@ -1494,7 +1537,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 <div class="cert-img-grid">
 <div class="cert-img-card" onclick="openCertModal('ur-academy','Universal Robots UR20/30 eLearning','Universal Robots Academy','Apr 2026','Certifications/Universal_Robots_UR20_30.pdf','', '')">
-<div class="cert-thumb"><img alt="Universal Robots UR20/30 eLearning certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/universal-robots-ur20-30.jpg"/>
+<div class="cert-thumb"><img alt="Universal Robots UR20/30 eLearning certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/universal-robots-ur20-30.webp"/>
 <div class="cert-fallback"><div class="cert-fallback-mark">UR</div><div class="cert-fallback-label">Universal Robots UR20/30 eLearning</div></div>
 <span class="cert-type-badge">PDF</span>
 <div class="cert-overlay">View Certificate</div>
@@ -1506,7 +1549,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </div>
 </div>
 <div class="cert-img-card" onclick="openCertModal('mate-rov','MATE ROV 2026 — Pioneer Level Regional Champion','MATE ROV Competition','Apr 2026','Certifications/MATE_ROV_2026_Champion.pdf','', '')">
-<div class="cert-thumb"><img alt="MATE ROV 2026 — Pioneer Level Regional Champion certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/mate-rov-2026-champion.jpg"/>
+<div class="cert-thumb"><img alt="MATE ROV 2026 — Pioneer Level Regional Champion certificate preview" class="cert-preview-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="Certifications/previews/mate-rov-2026-champion.webp"/>
 <div class="cert-fallback"><div class="cert-fallback-mark">MATE ROV</div><div class="cert-fallback-label">MATE ROV 2026 — Pioneer Level Regional Champion</div></div>
 <span class="cert-type-badge">PDF</span>
 <div class="cert-overlay">View Certificate</div>
@@ -1541,10 +1584,13 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 <p><strong style="color:var(--text);">Based in Alexandria, Egypt</strong> — available for internships, freelance work, and collaborative research.</p>
 </div>
 <div class="contact-links">
+<div class="email-row">
 <a class="contact-link" href="mailto:abdelrahmanihab2882004@gmail.com">
 <span class="ci">✉</span>
 <span>abdelrahmanihab2882004@gmail.com</span>
 </a>
+<button class="copy-email" type="button" data-email="abdelrahmanihab2882004@gmail.com" aria-label="Copy email address">Copy</button>
+</div>
 <a class="contact-link" href="https://www.linkedin.com/in/abdelrahmanihab288" rel="noopener" target="_blank">
 <span class="ci">in</span>
 <span>linkedin.com/in/abdelrahmanihab288</span>
@@ -1823,6 +1869,75 @@ function closeCertModal(e,force){
 }
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCertModal(null,true);});
+
+/* ============================================================
+   MOTION: count-ups, timeline line, active-section indicator, copy email
+   ============================================================ */
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const easeOut=t=>1-Math.pow(1-t,3);
+
+  function countUp(el){
+    if(el.children.length)return;
+    const txt=el.textContent, m=txt.match(/\d[\d,]*(\.\d+)?/);
+    if(!m)return;
+    const raw=m[0], pre=txt.slice(0,m.index), post=txt.slice(m.index+raw.length);
+    if(/^[A-Za-z]/.test(post))return;                 // ordinals and units like 1st, 24K
+    const target=parseFloat(raw.replace(/,/g,''));
+    const dec=m[1]?m[1].length-1:0, comma=raw.includes(',');
+    const fmt=v=>pre+(comma?v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}):v.toFixed(dec))+post;
+    const t0=performance.now(), dur=900;
+    el.style.fontVariantNumeric='tabular-nums';
+    (function step(now){
+      const p=Math.min((now-t0)/dur,1);
+      el.textContent=p<1?fmt(target*easeOut(p)):txt;
+      if(p<1)requestAnimationFrame(step);
+    })(t0);
+  }
+  if(!reduce&&'IntersectionObserver' in window){
+    const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countUp(e.target);cio.unobserve(e.target);}}),{threshold:.6});
+    document.querySelectorAll('.stat-n,.project-metric').forEach(el=>cio.observe(el));
+  }
+
+  const tw=document.querySelector('.timeline-wrap');
+  if(tw){
+    const upd=()=>{
+      const r=tw.getBoundingClientRect();
+      const p=Math.min(Math.max((innerHeight*.6-r.top)/r.height,0),1);
+      tw.style.setProperty('--tl',p.toFixed(4));
+    };
+    addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  }
+
+  const ul=document.getElementById('nav-links'), ind=ul&&ul.querySelector('.nav-ind');
+  if(ind){
+    const links=[...ul.querySelectorAll('a[href^="#"]')];
+    const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    let last=null;
+    const spy=()=>{
+      let cur=null;
+      for(const s of secs)if(s.getBoundingClientRect().top<=innerHeight*.35)cur=s.id;
+      if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)cur=secs[secs.length-1].id;
+      if(cur===last)return;last=cur;
+      links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+      const a=links.find(a=>a.classList.contains('active'));
+      if(!a){ind.classList.remove('on');return;}
+      const ur=ul.getBoundingClientRect(), ar=a.getBoundingClientRect();
+      ind.style.setProperty('--x',(ar.left-ur.left)+'px');
+      ind.style.setProperty('--w',(ar.width/100).toFixed(4));
+      ind.classList.add('on');
+    };
+    addEventListener('scroll',spy,{passive:true});
+    addEventListener('resize',()=>{last=null;spy();});
+    spy();
+  }
+
+  document.querySelectorAll('.copy-email').forEach(b=>b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(b.dataset.email);b.textContent='Copied';}
+    catch(e){b.textContent='Press Ctrl+C';}
+    setTimeout(()=>{b.textContent='Copy';},1600);
+  }));
+})();
 </script>
 </body>
 </html>
