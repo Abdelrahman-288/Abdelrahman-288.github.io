@@ -650,16 +650,6 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 .pub-links{display:flex;gap:7px;flex-wrap:wrap;margin-top:1rem;}
 
 /* "Currently building" strip */
-.wip-head{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:2.4rem 0 1rem;display:flex;align-items:center;gap:10px;}
-.wip-head::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent);}
-.wip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
-.wip-card{display:block;text-decoration:none;background:var(--bg2);border:1px dashed var(--border2);border-radius:4px;padding:1rem 1.1rem;transition:border-color .25s,transform .25s;}
-.wip-card:hover{border-color:rgba(255,34,51,.45);transform:translateY(-3px);}
-.wip-status{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:.4rem;display:flex;align-items:center;gap:6px;}
-.wip-status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber);animation:pulseDot 2s ease infinite;}
-.wip-title{font-family:var(--sans);font-weight:600;font-size:.92rem;color:#fff;margin-bottom:.3rem;}
-.wip-desc{font-size:11px;color:var(--muted2);line-height:1.65;}
-@media(max-width:600px){.wip-grid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -1172,19 +1162,6 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </ul>
 <div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">Scikit-learn</span><span class="tech-tag">Pandas</span><span class="tech-tag">NumPy</span><span class="tech-tag">Matplotlib</span><span class="tech-tag">Seaborn</span><span class="tech-tag">Streamlit</span></div>
 </div>
-</div>
-<div class="wip-head">Currently building</div>
-<div class="wip-grid">
-<a class="wip-card" href="https://github.com/Abdelrahman-288/Enveda-CASMI-2026---Molecule-ID-From-Mass-Spectra" rel="noopener" target="_blank">
-<div class="wip-status">In progress · Kaggle</div>
-<div class="wip-title">Enveda CASMI 2026 — Molecule ID from Mass Spectra ↗</div>
-<div class="wip-desc">A retrieval and reranking system that identifies small-molecule structures from tandem mass spectra, returning the top 25 candidate SMILES per molecule and optimised for MRR@25.</div>
-</a>
-<a class="wip-card" href="https://github.com/Abdelrahman-288/Rubiks-Ai" rel="noopener" target="_blank">
-<div class="wip-status">In progress</div>
-<div class="wip-title">Rubik's AI — Real-Time Cube Solver &amp; Tutor ↗</div>
-<div class="wip-desc">Reads a physical cube's state from a camera, solves it with the deterministic Kociemba algorithm, and guides you through the solve with a synced 3D model and an LLM tutor. React, TypeScript and FastAPI.</div>
-</a>
 </div>
 </section>
 <!-- AWARDS -->
