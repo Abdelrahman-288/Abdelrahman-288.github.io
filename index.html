@@ -673,44 +673,9 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
   .award-card:hover .slide.active img,.cert-img-card:hover .cert-preview-img{transform:none}
 }
 
-/* ===== Featured projects, media visuals, project filter ===== */
+/* ===== Project filter ===== */
 .proj-filters{margin-bottom:1.6rem}
-.proj-group{margin-bottom:2.4rem}
-.proj-group:last-child{margin-bottom:0}
 .proj-group[hidden],.project-card[hidden]{display:none}
-.proj-group-label{font-size:11px;color:var(--muted);margin-bottom:12px}
-.projects-featured{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-@media(max-width:900px){.projects-featured{grid-template-columns:1fr}}
-.project-media{position:relative;margin:calc(-1*clamp(1rem,3vw,1.7rem)) calc(-1*clamp(1rem,3vw,2rem)) 20px;aspect-ratio:4/3;background:#0a0e14;border-bottom:1px solid var(--border);overflow:hidden}
-.project-media>img,.project-media>svg{display:block;width:100%;height:100%}
-.project-media>img{object-fit:cover;object-position:left top;transition:transform .4s var(--ease)}
-.project-card:hover .project-media>img{transform:scale(1.03)}
-.media-cap{position:absolute;left:12px;bottom:12px;font-size:10px;color:var(--muted2);background:rgba(5,8,12,.8);padding:4px 8px;border-radius:2px}
-/* detection boxes: real labels draw on, tags fade in */
-.det .box{fill:none;stroke:var(--accent);stroke-width:3;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .4s var(--ease) calc(.3s + var(--i)*.18s)}
-.det .tag{opacity:0;transition:opacity .25s var(--ease) calc(.6s + var(--i)*.18s)}
-.det .tag rect{fill:var(--accent)}
-.det .tag text{fill:#05080c;font-family:var(--mono);font-size:24px;font-weight:500}
-/* pipeline diagram */
-.flow .node{opacity:0;transition:opacity .3s var(--ease) calc(var(--i)*.16s)}
-.flow .node rect{fill:#0f141b;stroke:var(--border2);stroke-width:1}
-.flow .node.out rect{stroke:var(--accent)}
-.flow text{fill:var(--text);font-family:var(--mono);font-size:13px}
-.flow text.sub{fill:var(--muted);font-size:10.5px}
-.flow .edge{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s var(--ease) calc(var(--i)*.16s - .08s)}
-/* CV chart */
-.chart .grid{stroke:var(--border);stroke-width:1}
-.chart .axis{fill:var(--muted);font-family:var(--mono);font-size:11px}
-.chart .trend{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--ease) .2s}
-.chart .pt{opacity:0;transition:opacity .25s var(--ease) calc(.25s + var(--i)*.25s)}
-.chart .pt circle{fill:#05080c;stroke:var(--accent);stroke-width:2}
-.chart .val{fill:var(--text);font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
-.draw.in .box,.draw.in .edge,.draw.in .trend{stroke-dashoffset:0}
-.draw.in .tag,.draw.in .node,.draw.in .pt{opacity:1}
-@media(prefers-reduced-motion:reduce){
-  .det .box,.flow .edge,.chart .trend{stroke-dashoffset:0;transition:none}
-  .det .tag,.flow .node,.chart .pt{opacity:1;transition:none}
-}
 </style>
 </head>
 <body>
@@ -1041,40 +1006,9 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 <button class="cert-filter-btn proj-filter-btn" type="button" data-filter="robotics" aria-pressed="false">Robotics</button>
 </div>
 <div class="proj-group">
-<div class="proj-group-label">Featured</div>
-<div class="projects-featured stagger">
-<!-- MATE ROV -->
-<div class="project-card" data-cat="vision robotics">
-<div class="project-media draw">
-<svg class="det" viewBox="0 95 1200 1034" role="img" aria-label="Nautix test image: four European green crabs outlined among other crab species">
-<image href="Projects/nautix-crabs.webp" width="1200" height="1202"/>
-<g style="--i:0"><path class="box" pathLength="1" d="M412 131H716V440H412Z"/><g class="tag"><rect x="412" y="440" width="176" height="40" rx="4"/><text x="424" y="468">green crab</text></g></g><g style="--i:1"><path class="box" pathLength="1" d="M961 482H1107V645H961Z"/><g class="tag"><rect x="961" y="442" width="176" height="40" rx="4"/><text x="973" y="470">green crab</text></g></g><g style="--i:2"><path class="box" pathLength="1" d="M117 619H323V844H117Z"/><g class="tag"><rect x="117" y="579" width="176" height="40" rx="4"/><text x="129" y="607">green crab</text></g></g><g style="--i:3"><path class="box" pathLength="1" d="M500 749H826V1098H500Z"/><g class="tag"><rect x="500" y="709" width="176" height="40" rx="4"/><text x="512" y="737">green crab</text></g></g>
-</svg>
-<span class="media-cap">Labeled test image · only green crabs are targets</span>
-</div>
-
-<div class="project-header">
-<div>
-<span class="project-badge">Computer Vision · Robotics</span>
-<h3 class="project-title">Nautix — MATE ROV 2026</h3>
-</div>
-<div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/Mate-ROV-Pioneer-2026" rel="noopener" target="_blank">GitHub ↗</a></div>
-</div>
-<ul class="project-bullets">
-<li>Engineered a YOLOv8 object detection pipeline for European Green Crab identification using synthetic data augmentation and custom training to maximize accuracy on limited real-world data.</li>
-<li>Implemented trajectory interpolation for occluded frame recovery, achieving <span class="project-metric">over 95% trajectory continuity</span> across underwater test dives.</li>
-<li>Developed a 3D coral garden reconstruction system with calibrated real-world metric scaling for scientific biodiversity reporting.</li>
-<li>Team secured <span class="project-metric">1st Place, Best Design, and Best Presentation</span> at MATE ROV 2026 Pioneer Regional Competition.</li>
-</ul>
-<div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">YOLOv8</span><span class="tech-tag">OpenCV</span><span class="tech-tag">NumPy</span><span class="tech-tag">Synthetic Data Generation</span><span class="tech-tag">Homography</span><span class="tech-tag">3D Reconstruction</span></div>
-</div>
+<div class="projects-list stagger">
 <!-- RAG E-COMMERCE -->
 <div class="project-card" data-cat="ml">
-<div class="project-media">
-<img src="Projects/rag-chatbot.webp" alt="Chatbot answer with pipeline details: language en, sentiment neutral, intent order_status, route rag, and two retrieved support documents" loading="lazy" decoding="async" width="1160" height="585"/>
-<span class="media-cap">Live demo · pipeline details for one message</span>
-</div>
-
 <div class="project-header">
 <div>
 <span class="project-badge">NLP · RAG · LLM</span>
@@ -1093,44 +1027,6 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 <span class="tech-tag">Python</span><span class="tech-tag">PyTorch</span><span class="tech-tag">Hugging Face Transformers</span><span class="tech-tag">Sentence-Transformers</span><span class="tech-tag">FAISS</span><span class="tech-tag">Scikit-learn</span><span class="tech-tag">Groq API</span><span class="tech-tag">Streamlit</span><span class="tech-tag">FastAPI</span><span class="tech-tag">Pytest</span>
 </div>
 </div>
-<!-- MALWARE -->
-<div class="project-card" data-cat="security ml">
-<div class="project-media draw">
-<svg class="flow" viewBox="0 0 640 396" role="img" aria-label="Pipeline: binary and assembly branches feed a CNN and a BiLSTM, fused into a nine-family malware classifier">
-<g class="node" style="--i:0"><rect x="30" y="20" width="220" height="46" rx="6"/><text x="44" y="40">.bytes file</text><text class="sub" x="44" y="56">raw binary</text></g><g class="node" style="--i:0"><rect x="390" y="20" width="220" height="46" rx="6"/><text x="404" y="40">.asm file</text><text class="sub" x="404" y="56">disassembly</text></g><g class="node" style="--i:1"><rect x="30" y="96" width="220" height="46" rx="6"/><text x="44" y="116">Grayscale image</text><text class="sub" x="44" y="132">binary visualization</text></g><g class="node" style="--i:1"><rect x="390" y="96" width="220" height="46" rx="6"/><text x="404" y="116">Opcode sequence</text><text class="sub" x="404" y="132">instruction parsing</text></g><g class="node" style="--i:2"><rect x="30" y="172" width="220" height="46" rx="6"/><text x="44" y="192">CNN</text><text class="sub" x="44" y="208">spatial features</text></g><g class="node" style="--i:2"><rect x="390" y="172" width="220" height="46" rx="6"/><text x="404" y="192">BiLSTM</text><text class="sub" x="404" y="208">sequence features</text></g><g class="node" style="--i:3"><rect x="210" y="254" width="220" height="46" rx="6"/><text x="224" y="274">Fusion</text><text class="sub" x="224" y="290">CNN + BiLSTM features</text></g><g class="node out" style="--i:4"><rect x="160" y="330" width="320" height="46" rx="6"/><text x="174" y="350">9-family classifier</text><text class="sub" x="174" y="366">Microsoft BIG 2015 · 10,868 samples</text></g><path class="edge" pathLength="1" style="--i:1" d="M140 66V96"/><path class="edge" pathLength="1" style="--i:1" d="M500 66V96"/><path class="edge" pathLength="1" style="--i:2" d="M140 142V172"/><path class="edge" pathLength="1" style="--i:2" d="M500 142V172"/><path class="edge" pathLength="1" style="--i:3" d="M140 218V236H320V254"/><path class="edge" pathLength="1" style="--i:3" d="M500 218V236H320"/><path class="edge" pathLength="1" style="--i:4" d="M320 300V330"/>
-</svg>
-</div>
-
-<div class="project-header"><div><span class="project-badge">AI · Cybersecurity · Deep Learning</span><h3 class="project-title">Hybrid AI Malware Classification &amp; Detection System</h3></div><div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/malware-classification-system" rel="noopener" target="_blank">GitHub ↗</a></div></div>
-<ul class="project-bullets">
-<li>Architected a four-stage malware classification pipeline using binary visualization, CNN feature extraction, opcode analysis with BiLSTM, and ensemble fusion on the Microsoft BIG 2015 dataset (<span class="project-metric">10,868 malware samples across 9 families</span>).</li>
-<li>Performed static malware analysis using PE header inspection, opcode extraction, entropy analysis, and behavioral feature engineering with pefile and Ghidra.</li>
-<li>Integrated Grad-CAM explainability and deployed an interactive Streamlit dashboard for real-time malware prediction, visualization, and automated threat reporting.</li>
-</ul>
-<div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">TensorFlow</span><span class="tech-tag">CNN</span><span class="tech-tag">BiLSTM</span><span class="tech-tag">Ghidra</span><span class="tech-tag">pefile</span><span class="tech-tag">Streamlit</span><span class="tech-tag">Grad-CAM</span><span class="tech-tag">NumPy</span><span class="tech-tag">Pandas</span></div>
-</div>
-<!-- KAGGLE CREDIT CARD FRAUD -->
-<div class="project-card" data-cat="ml">
-<div class="project-media draw">
-<svg class="chart" viewBox="0 0 640 380" role="img" aria-label="5-fold CV AUC rising from 0.94567 for a LightGBM baseline to 0.95251 for the final GPU stacker">
-<line class="grid" x1="100" x2="560" y1="293.0" y2="293.0"/><text class="axis" x="90" y="297.0" text-anchor="end">0.945</text><line class="grid" x1="100" x2="560" y1="158.0" y2="158.0"/><text class="axis" x="90" y="162.0" text-anchor="end">0.950</text><path class="trend" pathLength="1" d="M100.0 274.9 L253.3 132.9 L406.7 106.4 L560.0 90.2"/><g class="pt" style="--i:0"><circle cx="100.0" cy="274.9" r="5"/><text class="val" x="100.0" y="260.9" text-anchor="middle">0.94567</text><text class="axis" x="100.0" y="352" text-anchor="middle">LightGBM</text></g><g class="pt" style="--i:1"><circle cx="253.3" cy="132.9" r="5"/><text class="val" x="253.3" y="118.9" text-anchor="middle">0.95093</text><text class="axis" x="253.3" y="352" text-anchor="middle">+ features</text></g><g class="pt" style="--i:2"><circle cx="406.7" cy="106.4" r="5"/><text class="val" x="406.7" y="92.4" text-anchor="middle">0.95191</text><text class="axis" x="406.7" y="352" text-anchor="middle">+ public OOF</text></g><g class="pt" style="--i:3"><circle cx="560.0" cy="90.2" r="5"/><text class="val" x="560.0" y="76.2" text-anchor="middle">0.95251</text><text class="axis" x="560.0" y="352" text-anchor="middle">+ GPU stacker</text></g>
-</svg>
-<span class="media-cap">5-fold CV AUC by stage</span>
-</div>
-
-<div class="project-header"><div><span class="project-badge">Kaggle · Tabular ML · Ensembling</span><h3 class="project-title">Credit Card Fraud Detection — Kaggle Playground S6E11</h3></div><div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/kaggle-credit-card-fraud" rel="noopener" target="_blank">GitHub ↗</a></div></div>
-<ul class="project-bullets">
-<li>Finished <span class="project-metric">rank 162 on the private leaderboard</span>, climbing <span class="project-metric">819 places</span> from the public board (private ROC AUC <span class="project-metric">0.94948</span>) by selecting final submissions on honest 5-fold cross-validation instead of public-leaderboard score.</li>
-<li>Engineered nested target encodings of numeric values, digits, decimals and feature interactions over 700K transactions, and trained GPU XGBoost, LightGBM, CatBoost, logistic regression and an MLP with periodic embeddings.</li>
-<li>Trained a target-first GPT-2 language model that scores each row under both labels with Bayes' rule, and combined ~290 out-of-fold models with a rank-normalized logistic stacker fit on GPU with PyTorch L-BFGS (<span class="project-metric">CV AUC 0.95251</span>).</li>
-</ul>
-<div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">XGBoost</span><span class="tech-tag">LightGBM</span><span class="tech-tag">CatBoost</span><span class="tech-tag">PyTorch</span><span class="tech-tag">Hugging Face Transformers</span><span class="tech-tag">Scikit-learn</span><span class="tech-tag">Pandas</span></div>
-</div>
-</div>
-</div>
-<div class="proj-group">
-<div class="proj-group-label">More projects</div>
-<div class="projects-list stagger">
 <!-- RAG DOCUMENT ASSISTANT -->
 <div class="project-card" data-cat="ml">
 <div class="project-header">
@@ -1185,6 +1081,23 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 </ul>
 <div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">URDF</span><span class="tech-tag">DH Parameters</span><span class="tech-tag">CasADi</span><span class="tech-tag">Qt</span><span class="tech-tag">VTK / PyVista</span><span class="tech-tag">GitHub Actions</span><span class="tech-tag">mypy</span></div>
 </div>
+<!-- MATE ROV -->
+<div class="project-card" data-cat="vision robotics">
+<div class="project-header">
+<div>
+<span class="project-badge">Computer Vision · Robotics</span>
+<h3 class="project-title">Nautix — MATE ROV 2026</h3>
+</div>
+<div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/Mate-ROV-Pioneer-2026" rel="noopener" target="_blank">GitHub ↗</a></div>
+</div>
+<ul class="project-bullets">
+<li>Engineered a YOLOv8 object detection pipeline for European Green Crab identification using synthetic data augmentation and custom training to maximize accuracy on limited real-world data.</li>
+<li>Implemented trajectory interpolation for occluded frame recovery, achieving <span class="project-metric">over 95% trajectory continuity</span> across underwater test dives.</li>
+<li>Developed a 3D coral garden reconstruction system with calibrated real-world metric scaling for scientific biodiversity reporting.</li>
+<li>Team secured <span class="project-metric">1st Place, Best Design, and Best Presentation</span> at MATE ROV 2026 Pioneer Regional Competition.</li>
+</ul>
+<div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">YOLOv8</span><span class="tech-tag">OpenCV</span><span class="tech-tag">NumPy</span><span class="tech-tag">Synthetic Data Generation</span><span class="tech-tag">Homography</span><span class="tech-tag">3D Reconstruction</span></div>
+</div>
 <!-- VLM SECURITY PATROL -->
 <div class="project-card" data-cat="vision robotics">
 <div class="project-header">
@@ -1200,6 +1113,26 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 <li>Optimized an INT8-quantized TinyML model achieving <span class="project-metric">86.9% detection accuracy</span> while significantly reducing memory usage and cloud inference costs.</li>
 </ul>
 <div class="project-tech"><span class="tech-tag">Arduino Portenta H7</span><span class="tech-tag">Portenta Vision Shield</span><span class="tech-tag">TinyML</span><span class="tech-tag">FOMO</span><span class="tech-tag">Groq Vision-Language API</span></div>
+</div>
+<!-- MALWARE -->
+<div class="project-card" data-cat="security ml">
+<div class="project-header"><div><span class="project-badge">AI · Cybersecurity · Deep Learning</span><h3 class="project-title">Hybrid AI Malware Classification &amp; Detection System</h3></div><div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/malware-classification-system" rel="noopener" target="_blank">GitHub ↗</a></div></div>
+<ul class="project-bullets">
+<li>Architected a four-stage malware classification pipeline using binary visualization, CNN feature extraction, opcode analysis with BiLSTM, and ensemble fusion on the Microsoft BIG 2015 dataset (<span class="project-metric">10,868 malware samples across 9 families</span>).</li>
+<li>Performed static malware analysis using PE header inspection, opcode extraction, entropy analysis, and behavioral feature engineering with pefile and Ghidra.</li>
+<li>Integrated Grad-CAM explainability and deployed an interactive Streamlit dashboard for real-time malware prediction, visualization, and automated threat reporting.</li>
+</ul>
+<div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">TensorFlow</span><span class="tech-tag">CNN</span><span class="tech-tag">BiLSTM</span><span class="tech-tag">Ghidra</span><span class="tech-tag">pefile</span><span class="tech-tag">Streamlit</span><span class="tech-tag">Grad-CAM</span><span class="tech-tag">NumPy</span><span class="tech-tag">Pandas</span></div>
+</div>
+<!-- KAGGLE CREDIT CARD FRAUD -->
+<div class="project-card" data-cat="ml">
+<div class="project-header"><div><span class="project-badge">Kaggle · Tabular ML · Ensembling</span><h3 class="project-title">Credit Card Fraud Detection — Kaggle Playground S6E11</h3></div><div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/kaggle-credit-card-fraud" rel="noopener" target="_blank">GitHub ↗</a></div></div>
+<ul class="project-bullets">
+<li>Finished <span class="project-metric">rank 162 on the private leaderboard</span>, climbing <span class="project-metric">819 places</span> from the public board (private ROC AUC <span class="project-metric">0.94948</span>) by selecting final submissions on honest 5-fold cross-validation instead of public-leaderboard score.</li>
+<li>Engineered nested target encodings of numeric values, digits, decimals and feature interactions over 700K transactions, and trained GPU XGBoost, LightGBM, CatBoost, logistic regression and an MLP with periodic embeddings.</li>
+<li>Trained a target-first GPT-2 language model that scores each row under both labels with Bayes' rule, and combined ~290 out-of-fold models with a rank-normalized logistic stacker fit on GPU with PyTorch L-BFGS (<span class="project-metric">CV AUC 0.95251</span>).</li>
+</ul>
+<div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">XGBoost</span><span class="tech-tag">LightGBM</span><span class="tech-tag">CatBoost</span><span class="tech-tag">PyTorch</span><span class="tech-tag">Hugging Face Transformers</span><span class="tech-tag">Scikit-learn</span><span class="tech-tag">Pandas</span></div>
 </div>
 <!-- NEUROFUSION -->
 <div class="project-card" data-cat="vision ml">
@@ -1995,17 +1928,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCertModal(null,
 })();
 
 /* ============================================================
-   PROJECTS: draw-on visuals and filter with FLIP reflow
+   PROJECTS: filter with FLIP reflow
    ============================================================ */
 (()=>{
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const EASE='cubic-bezier(.2,.8,.2,1)';
-
-  const draws=document.querySelectorAll('.draw');
-  if('IntersectionObserver' in window){
-    const dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');dio.unobserve(e.target);}}),{threshold:.35});
-    draws.forEach(el=>dio.observe(el));
-  }else draws.forEach(el=>el.classList.add('in'));
 
   const btns=[...document.querySelectorAll('.proj-filter-btn')];
   const cards=[...document.querySelectorAll('#projects .project-card')];
