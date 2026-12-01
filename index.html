@@ -360,16 +360,6 @@ section{position:relative;z-index:10;padding:100px 0 80px;max-width:1100px;margi
 /* =============================================
    RESUME SECTION
    ============================================= */
-#resume{position:relative;z-index:10;padding:100px 0 80px;max-width:1100px;margin:0 auto;padding-left:clamp(1.2rem,5vw,3rem);padding-right:clamp(1.2rem,5vw,3rem);}
-.resume-card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:clamp(2rem,5vw,4rem);text-align:center;position:relative;overflow:hidden;transition:border-color .35s,box-shadow .35s;}
-.resume-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,34,51,.07),transparent 60%);pointer-events:none;}
-.resume-card:hover{border-color:rgba(255,34,51,.3);}
-.resume-updated{font-size:11px;color:var(--muted);letter-spacing:.1em;margin-bottom:.8rem;}
-.resume-headline{font-family:var(--sans);font-weight:800;font-size:clamp(1.4rem,3vw,2.2rem);color:#fff;letter-spacing:-.03em;margin-bottom:2rem;}
-.resume-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 36px;font-family:var(--mono);font-size:11px;letter-spacing:.02em;background:var(--accent);color:#05080c;border:none;border-radius:30px;cursor:pointer;text-decoration:none;font-weight:700;transition:color .3s,background-color .3s,border-color .3s,opacity .3s,transform .3s;position:relative;overflow:hidden;}
-.resume-btn::before{content:'';position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .25s;}
-.resume-btn:hover::before{opacity:.1;}
-.resume-btn:hover{}
 
 /* CONTACT */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
@@ -556,8 +546,6 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
   .award-body{padding:1rem}
   .cert-group{margin-bottom:2rem}
   .cert-img-info{padding:.8rem .9rem}
-  .resume-card{padding:2rem 1rem}
-  .resume-btn{width:100%;justify-content:center;padding-left:1rem;padding-right:1rem}
   .contact-link{padding:12px;gap:9px}
   footer{padding-bottom:max(2rem,calc(1rem + env(safe-area-inset-bottom)))}
 }
@@ -698,7 +686,6 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 <li><a href="#projects">Projects</a></li>
 <li><a href="#awards">Awards</a></li>
 <li><a href="#certifications">Certs</a></li>
-<li><a href="#resume">Resume</a></li>
 <li><a href="#contact">Contact</a></li>
 <li class="nav-ind" aria-hidden="true"></li>
 </ul>
@@ -1560,18 +1547,6 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 <div class="cert-img-date">Apr 2026</div>
 </div>
 </div>
-</div>
-</div>
-</section>
-<!-- RESUME -->
-<section id="resume">
-<div class="section-label">Resume</div>
-<div class="resume-card">
-<div class="resume-updated">Last updated: September 2026</div>
-<div class="resume-headline">Download My Resume</div>
-<a class="resume-btn" download="Abdelrahman_Ihab_CV.pdf" href="CV/Abdelrahman_Ihab_CV.pdf">⬇ Download CV (PDF)</a>
-<div style="display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap;justify-content:center;font-size:11px;color:var(--muted2);">
-<a href="CV/Abdelrahman_Ihab_CV.pdf" rel="noopener" target="_blank" style="color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue);">View in browser</a>
 </div>
 </div>
 </section>
