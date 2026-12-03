@@ -864,6 +864,11 @@ footer span{color:var(--muted2)}
   .about-headline .w{opacity:1}
   .hero-inner{transform:none!important;opacity:1!important}
 }
+
+/* project cards: first two bullets, the rest behind Show more */
+.project-card.clamped .project-bullets li:nth-child(n+3){display:none}
+.more-toggle{font-family:var(--sans);font-size:14px;letter-spacing:-.01em;color:var(--accent);background:none;border:none;padding:0;margin:-4px 0 16px;cursor:pointer}
+.more-toggle:hover{color:#ff4752;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -883,7 +888,7 @@ footer span{color:var(--muted2)}
 </ul>
 <div style="display:flex;align-items:center;gap:1rem">
 <a class="nav-cv" href="CV/Abdelrahman_Ihab_CV.pdf" download="Abdelrahman_Ihab_CV.pdf">Download CV</a>
-<div class="nav-status"><span class="nav-status-dot"></span><span class="ns-text">Available for internships</span></div>
+<div class="nav-status"><span class="nav-status-dot"></span><span class="ns-text">Open to research or job opportunities</span></div>
 <button aria-controls="nav-links" aria-expanded="false" aria-label="menu" class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
 </div>
 </nav>
@@ -893,11 +898,8 @@ footer span{color:var(--muted2)}
 <p class="hero-eyebrow">Computer Engineering · E-JUST · Alexandria, Egypt</p>
 <h1 class="hero-name">Abdelrahman<br/><em data-text="Ihab">Ihab</em></h1>
 <p class="hero-tagline">
-      Building systems that <span class="hl" style="--d:1.1s">see</span>,
-      <span class="hl" style="--d:1.4s">think</span>,
-      <span class="hl" style="--d:1.7s">act</span> — and stay
-      <span class="hl" style="--d:2s">secure</span>.<br/>
-<strong>AI · Computer Vision · Cybersecurity · Robotics</strong>
+      <span class="hl">Computer Vision Lead</span> at Vortex Robotics, leading vision for the MATE ROV 2027 Explorer season.
+      <strong>MATE ROV 2026 regional champion · 2 papers · Kaggle rank 162</strong>
 </p>
 <div class="hero-badges">
 <span class="badge badge-r">AI Engineer</span>
@@ -905,7 +907,6 @@ footer span{color:var(--muted2)}
 <span class="badge badge-r">Cybersecurity</span>
 <span class="badge badge-p">Robotics</span>
 <span class="badge badge-g">NLP / RAG</span>
-<span class="badge badge-a">2 Papers · MedGU-26 · IEEE JAC-ECC</span>
 </div>
 <div class="hero-cta">
 <a class="btn btn-primary" href="#projects">View My Work</a>
@@ -923,8 +924,8 @@ footer span{color:var(--muted2)}
 <div class="about-grid">
 <div class="about-body">
 <h2 class="about-headline">I build intelligent systems that <em>see</em>, <em>think</em>, and <em>stay secure</em>.</h2>
-<p>I'm a <strong>fourth-year Computer Engineering student at E-JUST</strong> specializing in <span class="hl2">AI/ML</span>, <span class="hl2">Computer Vision</span>, <span class="hl2">Cybersecurity</span>, and <span class="hl2">Robotics</span>. I develop end-to-end systems spanning deep learning, NLP, retrieval-augmented generation, real-time vision, edge AI, and security.</p>
-<p>My experience includes <strong>5 industry internships</strong> across network administration, cybersecurity, and IT operations, plus intensive technical training with <strong>ITI, NTI/ITIDA, NVIDIA, IBM, Google, and Universal Robots Academy</strong>. I work primarily with Python, C/C++, PyTorch/TensorFlow, OpenCV, YOLO, Linux, FastAPI, FAISS, and modern LLM tooling.</p>
+<p>I'm a <strong>fifth-year Computer Engineering student at E-JUST</strong> specializing in <span class="hl2">AI/ML</span>, <span class="hl2">Computer Vision</span>, <span class="hl2">Cybersecurity</span>, and <span class="hl2">Robotics</span>. I develop end-to-end systems spanning deep learning, NLP, retrieval-augmented generation, real-time vision, edge AI, and security.</p>
+<p>My experience includes <strong>4 industry internships</strong> across network administration, cybersecurity, and IT operations, plus intensive technical training with <strong>ITI, NTI/ITIDA, NVIDIA, IBM, Google, and Universal Robots Academy</strong>. I work primarily with Python, C/C++, PyTorch/TensorFlow, OpenCV, YOLO, Linux, FastAPI, FAISS, and modern LLM tooling.</p>
 <p>In 2026, I completed two consecutive ITI summer tracks in <span class="hl2">Network &amp; Cybersecurity</span> and <span class="hl2">Applied AI</span>. My recent work includes an end-to-end RAG customer-support system and a graduation project combining <strong>TinyML + Vision-Language Models</strong> for autonomous security patrol at the edge.</p>
 <p>On the research side, I co-authored a paper on <span class="hl2">deep-learning GNSS spoofing detection</span> that I presented at <strong>MedGU-26</strong> in Cairo (November 2026). I'm also first author of <strong>URDF2DT</strong>, a <span class="hl2">URDF-to-Denavit–Hartenberg and robot-dynamics framework</span> accepted at JAC-ECC 2026 for IEEE Xplore. Alongside these, I'm building reproducible benchmarks for <span class="hl2">continual-learning fault diagnosis</span> on industrial pump data.</p>
 </div>
@@ -939,7 +940,7 @@ footer span{color:var(--muted2)}
 </div>
 <div class="stats-grid" style="margin-top:1.5rem;">
 <div class="stat"><div class="stat-n">1st</div><div class="stat-l">MATE ROV 2026 Pioneer</div></div>
-<div class="stat"><div class="stat-n">5</div><div class="stat-l">Industry Internships</div></div>
+<div class="stat"><div class="stat-n">4</div><div class="stat-l">Industry Internships</div></div>
 <div class="stat"><div class="stat-n">99.46%</div><div class="stat-l">GNSS Spoofing Detection · MedGU-26</div></div>
 <div class="stat"><div class="stat-n">20</div><div class="stat-l">Licenses &amp; Certifications</div></div>
 </div>
@@ -1198,6 +1199,50 @@ footer span{color:var(--muted2)}
 </div>
 <div class="proj-group">
 <div class="projects-list stagger">
+<!-- MATE ROV -->
+<div class="project-card" data-cat="vision robotics">
+<div class="project-header">
+<div>
+<span class="project-badge">Computer Vision · Robotics</span>
+<h3 class="project-title">Nautix — MATE ROV 2026 (Pioneer)</h3>
+</div>
+<div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/Mate-ROV-Pioneer-2026" rel="noopener" target="_blank">GitHub ↗</a></div>
+</div>
+<ul class="project-bullets">
+<li>Engineered a YOLOv8 object detection pipeline for European Green Crab identification using synthetic data augmentation and custom training to maximize accuracy on limited real-world data.</li>
+<li>Implemented trajectory interpolation for occluded frame recovery, achieving <span class="project-metric">over 95% trajectory continuity</span> across underwater test dives.</li>
+<li>Developed a 3D coral garden reconstruction system with calibrated real-world metric scaling for scientific biodiversity reporting.</li>
+<li>Team secured <span class="project-metric">1st Place, Best Design, and Best Presentation</span> at MATE ROV 2026 Pioneer Regional Competition.</li>
+<li>Next: for the 2027 season I moved up to Vortex Robotics' Explorer team (Titans), where I lead the 6-person computer vision team.</li>
+</ul>
+<div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">YOLOv8</span><span class="tech-tag">OpenCV</span><span class="tech-tag">NumPy</span><span class="tech-tag">Synthetic Data Generation</span><span class="tech-tag">Homography</span><span class="tech-tag">3D Reconstruction</span></div>
+</div>
+<!-- URDF2DT -->
+<div class="project-card" data-cat="robotics">
+<div class="project-header">
+<div>
+<span class="project-badge">Robotics · Kinematics · Desktop App</span>
+<h3 class="project-title">URDF2DT — Constraint-Aware DH Frame Editor</h3>
+</div>
+<div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/URDF2DT" rel="noopener" target="_blank">GitHub ↗</a></div>
+</div>
+<ul class="project-bullets">
+<li>Built a tool that turns a robot's URDF into a Standard Denavit–Hartenberg model automatically, then lets engineers make constrained frame edits while forward kinematics is re-checked against the original robot.</li>
+<li>Classifies each frame's geometry, reports its local freedoms and explicitly rejects ill-conditioned (near-parallel) cases instead of silently falling back.</li>
+<li>Shipped a native Qt/VTK desktop app with live joint sliders, 3D meshes and an FK calculator, plus a CLI, Jupyter walkthroughs (UR5, SCARA) and a Windows release candidate, with CI running pytest and mypy on Linux and Windows.</li>
+</ul>
+<div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">URDF</span><span class="tech-tag">DH Parameters</span><span class="tech-tag">CasADi</span><span class="tech-tag">Qt</span><span class="tech-tag">VTK / PyVista</span><span class="tech-tag">GitHub Actions</span><span class="tech-tag">mypy</span></div>
+</div>
+<!-- KAGGLE CREDIT CARD FRAUD -->
+<div class="project-card" data-cat="ml">
+<div class="project-header"><div><span class="project-badge">Kaggle · Tabular ML · Ensembling</span><h3 class="project-title">Credit Card Fraud Detection — Kaggle Playground S6E11</h3></div><div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/kaggle-credit-card-fraud" rel="noopener" target="_blank">GitHub ↗</a></div></div>
+<ul class="project-bullets">
+<li>Finished <span class="project-metric">rank 162 on the private leaderboard</span>, climbing <span class="project-metric">819 places</span> from the public board (private ROC AUC <span class="project-metric">0.94948</span>) by selecting final submissions on honest 5-fold cross-validation instead of public-leaderboard score.</li>
+<li>Engineered nested target encodings of numeric values, digits, decimals and feature interactions over 700K transactions, and trained GPU XGBoost, LightGBM, CatBoost, logistic regression and an MLP with periodic embeddings.</li>
+<li>Trained a target-first GPT-2 language model that scores each row under both labels with Bayes' rule, and combined ~290 out-of-fold models with a rank-normalized logistic stacker fit on GPU with PyTorch L-BFGS (<span class="project-metric">CV AUC 0.95251</span>).</li>
+</ul>
+<div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">XGBoost</span><span class="tech-tag">LightGBM</span><span class="tech-tag">CatBoost</span><span class="tech-tag">PyTorch</span><span class="tech-tag">Hugging Face Transformers</span><span class="tech-tag">Scikit-learn</span><span class="tech-tag">Pandas</span></div>
+</div>
 <!-- RAG E-COMMERCE -->
 <div class="project-card" data-cat="ml">
 <div class="project-header">
@@ -1217,6 +1262,32 @@ footer span{color:var(--muted2)}
 <div class="project-tech">
 <span class="tech-tag">Python</span><span class="tech-tag">PyTorch</span><span class="tech-tag">Hugging Face Transformers</span><span class="tech-tag">Sentence-Transformers</span><span class="tech-tag">FAISS</span><span class="tech-tag">Scikit-learn</span><span class="tech-tag">Groq API</span><span class="tech-tag">Streamlit</span><span class="tech-tag">FastAPI</span><span class="tech-tag">Pytest</span>
 </div>
+</div>
+<!-- MALWARE -->
+<div class="project-card" data-cat="security ml">
+<div class="project-header"><div><span class="project-badge">AI · Cybersecurity · Deep Learning</span><h3 class="project-title">Hybrid AI Malware Classification &amp; Detection System</h3></div><div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/malware-classification-system" rel="noopener" target="_blank">GitHub ↗</a></div></div>
+<ul class="project-bullets">
+<li>Architected a four-stage malware classification pipeline using binary visualization, CNN feature extraction, opcode analysis with BiLSTM, and ensemble fusion on the Microsoft BIG 2015 dataset (<span class="project-metric">10,868 malware samples across 9 families</span>).</li>
+<li>Performed static malware analysis using PE header inspection, opcode extraction, entropy analysis, and behavioral feature engineering with pefile and Ghidra.</li>
+<li>Integrated Grad-CAM explainability and deployed an interactive Streamlit dashboard for real-time malware prediction, visualization, and automated threat reporting.</li>
+</ul>
+<div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">TensorFlow</span><span class="tech-tag">CNN</span><span class="tech-tag">BiLSTM</span><span class="tech-tag">Ghidra</span><span class="tech-tag">pefile</span><span class="tech-tag">Streamlit</span><span class="tech-tag">Grad-CAM</span><span class="tech-tag">NumPy</span><span class="tech-tag">Pandas</span></div>
+</div>
+<!-- VLM SECURITY PATROL -->
+<div class="project-card" data-cat="vision robotics">
+<div class="project-header">
+<div>
+<span class="project-badge">Graduation Project · Edge AI · VLM</span>
+<h3 class="project-title">VLM-Enhanced Autonomous AI Security Patrol</h3>
+</div>
+<div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/VLM-Enhanced-Autonomous-AI-Security-Patrol" rel="noopener" target="_blank">GitHub ↗</a></div>
+</div>
+<ul class="project-bullets">
+<li>Designed and developed an autonomous AI-powered security patrol system combining TinyML and Vision-Language Models (VLMs) for intelligent edge surveillance.</li>
+<li>Implemented a hierarchical AI pipeline on Arduino Portenta H7 using FOMO object detection with the Groq Vision-Language API for efficient edge-cloud inference.</li>
+<li>Optimized an INT8-quantized TinyML model achieving <span class="project-metric">86.9% detection accuracy</span> while significantly reducing memory usage and cloud inference costs.</li>
+</ul>
+<div class="project-tech"><span class="tech-tag">Arduino Portenta H7</span><span class="tech-tag">Portenta Vision Shield</span><span class="tech-tag">TinyML</span><span class="tech-tag">FOMO</span><span class="tech-tag">Groq Vision-Language API</span></div>
 </div>
 <!-- RAG DOCUMENT ASSISTANT -->
 <div class="project-card" data-cat="ml">
@@ -1255,76 +1326,6 @@ footer span{color:var(--muted2)}
 <li>Made every result reproducible: <span class="project-metric">107 registered runs</span> with SHA-256-hashed splits, YAML experiment grids, 40 unit tests and auto-generated LaTeX tables and reports.</li>
 </ul>
 <div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">Continual Learning</span><span class="tech-tag">MLP · Conv1D · Transformer</span><span class="tech-tag">Class Imbalance</span><span class="tech-tag">Pytest</span><span class="tech-tag">Reproducible Research</span></div>
-</div>
-<!-- URDF2DT -->
-<div class="project-card" data-cat="robotics">
-<div class="project-header">
-<div>
-<span class="project-badge">Robotics · Kinematics · Desktop App</span>
-<h3 class="project-title">URDF2DT — Constraint-Aware DH Frame Editor</h3>
-</div>
-<div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/URDF2DT" rel="noopener" target="_blank">GitHub ↗</a></div>
-</div>
-<ul class="project-bullets">
-<li>Built a tool that turns a robot's URDF into a Standard Denavit–Hartenberg model automatically, then lets engineers make constrained frame edits while forward kinematics is re-checked against the original robot.</li>
-<li>Classifies each frame's geometry, reports its local freedoms and explicitly rejects ill-conditioned (near-parallel) cases instead of silently falling back.</li>
-<li>Shipped a native Qt/VTK desktop app with live joint sliders, 3D meshes and an FK calculator, plus a CLI, Jupyter walkthroughs (UR5, SCARA) and a Windows release candidate, with CI running pytest and mypy on Linux and Windows.</li>
-</ul>
-<div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">URDF</span><span class="tech-tag">DH Parameters</span><span class="tech-tag">CasADi</span><span class="tech-tag">Qt</span><span class="tech-tag">VTK / PyVista</span><span class="tech-tag">GitHub Actions</span><span class="tech-tag">mypy</span></div>
-</div>
-<!-- MATE ROV -->
-<div class="project-card" data-cat="vision robotics">
-<div class="project-header">
-<div>
-<span class="project-badge">Computer Vision · Robotics</span>
-<h3 class="project-title">Nautix — MATE ROV 2026 (Pioneer)</h3>
-</div>
-<div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/Mate-ROV-Pioneer-2026" rel="noopener" target="_blank">GitHub ↗</a></div>
-</div>
-<ul class="project-bullets">
-<li>Engineered a YOLOv8 object detection pipeline for European Green Crab identification using synthetic data augmentation and custom training to maximize accuracy on limited real-world data.</li>
-<li>Implemented trajectory interpolation for occluded frame recovery, achieving <span class="project-metric">over 95% trajectory continuity</span> across underwater test dives.</li>
-<li>Developed a 3D coral garden reconstruction system with calibrated real-world metric scaling for scientific biodiversity reporting.</li>
-<li>Team secured <span class="project-metric">1st Place, Best Design, and Best Presentation</span> at MATE ROV 2026 Pioneer Regional Competition.</li>
-<li>Next: for the 2027 season I moved up to Vortex Robotics' Explorer team (Titans), where I lead the 6-person computer vision team.</li>
-</ul>
-<div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">YOLOv8</span><span class="tech-tag">OpenCV</span><span class="tech-tag">NumPy</span><span class="tech-tag">Synthetic Data Generation</span><span class="tech-tag">Homography</span><span class="tech-tag">3D Reconstruction</span></div>
-</div>
-<!-- VLM SECURITY PATROL -->
-<div class="project-card" data-cat="vision robotics">
-<div class="project-header">
-<div>
-<span class="project-badge">Graduation Project · Edge AI · VLM</span>
-<h3 class="project-title">VLM-Enhanced Autonomous AI Security Patrol</h3>
-</div>
-<div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/VLM-Enhanced-Autonomous-AI-Security-Patrol" rel="noopener" target="_blank">GitHub ↗</a></div>
-</div>
-<ul class="project-bullets">
-<li>Designed and developed an autonomous AI-powered security patrol system combining TinyML and Vision-Language Models (VLMs) for intelligent edge surveillance.</li>
-<li>Implemented a hierarchical AI pipeline on Arduino Portenta H7 using FOMO object detection with the Groq Vision-Language API for efficient edge-cloud inference.</li>
-<li>Optimized an INT8-quantized TinyML model achieving <span class="project-metric">86.9% detection accuracy</span> while significantly reducing memory usage and cloud inference costs.</li>
-</ul>
-<div class="project-tech"><span class="tech-tag">Arduino Portenta H7</span><span class="tech-tag">Portenta Vision Shield</span><span class="tech-tag">TinyML</span><span class="tech-tag">FOMO</span><span class="tech-tag">Groq Vision-Language API</span></div>
-</div>
-<!-- MALWARE -->
-<div class="project-card" data-cat="security ml">
-<div class="project-header"><div><span class="project-badge">AI · Cybersecurity · Deep Learning</span><h3 class="project-title">Hybrid AI Malware Classification &amp; Detection System</h3></div><div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/malware-classification-system" rel="noopener" target="_blank">GitHub ↗</a></div></div>
-<ul class="project-bullets">
-<li>Architected a four-stage malware classification pipeline using binary visualization, CNN feature extraction, opcode analysis with BiLSTM, and ensemble fusion on the Microsoft BIG 2015 dataset (<span class="project-metric">10,868 malware samples across 9 families</span>).</li>
-<li>Performed static malware analysis using PE header inspection, opcode extraction, entropy analysis, and behavioral feature engineering with pefile and Ghidra.</li>
-<li>Integrated Grad-CAM explainability and deployed an interactive Streamlit dashboard for real-time malware prediction, visualization, and automated threat reporting.</li>
-</ul>
-<div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">TensorFlow</span><span class="tech-tag">CNN</span><span class="tech-tag">BiLSTM</span><span class="tech-tag">Ghidra</span><span class="tech-tag">pefile</span><span class="tech-tag">Streamlit</span><span class="tech-tag">Grad-CAM</span><span class="tech-tag">NumPy</span><span class="tech-tag">Pandas</span></div>
-</div>
-<!-- KAGGLE CREDIT CARD FRAUD -->
-<div class="project-card" data-cat="ml">
-<div class="project-header"><div><span class="project-badge">Kaggle · Tabular ML · Ensembling</span><h3 class="project-title">Credit Card Fraud Detection — Kaggle Playground S6E11</h3></div><div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/kaggle-credit-card-fraud" rel="noopener" target="_blank">GitHub ↗</a></div></div>
-<ul class="project-bullets">
-<li>Finished <span class="project-metric">rank 162 on the private leaderboard</span>, climbing <span class="project-metric">819 places</span> from the public board (private ROC AUC <span class="project-metric">0.94948</span>) by selecting final submissions on honest 5-fold cross-validation instead of public-leaderboard score.</li>
-<li>Engineered nested target encodings of numeric values, digits, decimals and feature interactions over 700K transactions, and trained GPU XGBoost, LightGBM, CatBoost, logistic regression and an MLP with periodic embeddings.</li>
-<li>Trained a target-first GPT-2 language model that scores each row under both labels with Bayes' rule, and combined ~290 out-of-fold models with a rank-normalized logistic stacker fit on GPU with PyTorch L-BFGS (<span class="project-metric">CV AUC 0.95251</span>).</li>
-</ul>
-<div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">XGBoost</span><span class="tech-tag">LightGBM</span><span class="tech-tag">CatBoost</span><span class="tech-tag">PyTorch</span><span class="tech-tag">Hugging Face Transformers</span><span class="tech-tag">Scikit-learn</span><span class="tech-tag">Pandas</span></div>
 </div>
 <!-- NEUROFUSION -->
 <div class="project-card" data-cat="vision ml">
@@ -1811,7 +1812,7 @@ footer span{color:var(--muted2)}
 </div>
 </div>
 <footer>
-<span>◆</span> Designed &amp; built by Abdelrahman Ihab — <span>Alexandria, Egypt</span> · <span id="year">2026</span>
+<span>◆</span> Designed &amp; built by Abdelrahman Ihab — <span>Alexandria, Egypt</span> · <span id="year">2026</span> · Last updated Dec 2026
 </footer>
 <script>
 
@@ -2194,6 +2195,21 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCertModal(null,
   addEventListener('resize',frame);
   frame();
 })();
+
+/* ============================================================
+   PROJECT CARDS: Show more / Show less
+   ============================================================ */
+document.querySelectorAll('#projects .project-card').forEach(card=>{
+  const ul=card.querySelector('.project-bullets');
+  if(!ul||ul.children.length<=2)return;
+  const extra=ul.children.length-2;
+  const b=document.createElement('button');
+  b.type='button';b.className='more-toggle';b.setAttribute('aria-expanded','false');
+  const label=()=>{const open=!card.classList.contains('clamped');b.textContent=open?'Show less':'Show '+extra+' more';b.setAttribute('aria-expanded',String(open));};
+  card.classList.add('clamped');label();
+  b.addEventListener('click',()=>{card.classList.toggle('clamped');label();});
+  ul.after(b);
+});
 </script>
 </body>
 </html>
