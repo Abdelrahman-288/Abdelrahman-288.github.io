@@ -15,36 +15,59 @@
 </head>
 <body>
 <header class="bar"><a class="home" href="../">Abdelrahman</a><a href="../#projects">All projects</a></header>
+<div class="layout">
+<aside class="toc" aria-label="On this page"><p>On this page</p><a href="#the-problem">The problem</a><a href="#how-it-works">How it works</a><a href="#editing-only-what-geometry-allows">Editing only what geometry allows</a><a href="#checks-at-every-step">Checks at every step</a><a href="#dynamics">Dynamics</a><a href="#experiments">Experiments</a><a href="#built-to-be-used">Built to be used</a><a href="#honest-scope">Honest scope</a><a href="#publication">Publication</a></aside>
 <main class="rise">
 <p class="eyebrow">Case study · Robotics · Research software</p>
 <h1>URDF2DT</h1>
 <p class="lede">An open-source framework and native desktop app that converts a robot's URDF description into a Standard Denavit–Hartenberg model, then lets engineers re-place DH frames only in ways that are geometrically legal, with every change checked so the robot's kinematics never silently change.</p>
-<div class="facts">
+<p class="meta">8 min read · Accepted at IEEE JAC-ECC 2026</p>
+
+<section class="tldr" aria-label="Summary">
+<h2 class="tldr-h">In 30 seconds</h2>
+<dl>
+<dt>Problem</dt><dd>Converting robot descriptions to DH tables by hand is error-prone, and moving a DH frame can silently change where the robot's hand ends up.</dd>
+<dt>Built</dt><dd>A solver, editor and desktop app that only allow geometrically legal frame edits and re-check the robot's kinematics after every one.</dd>
+<dt>Result</dt><dd>All 84 legal edits stayed exact to floating-point round-off; a deliberate 1 mm error was caught every time. Paper accepted at IEEE JAC-ECC 2026.</dd>
+</dl>
+</section>
+
+<div class="facts four">
 <div class="fact"><b>84 / 84</b><span>legal edits passed local and FK checks</span></div>
-<div class="fact"><b>5.7e-16 m</b><span>max edited FK position residual (UR5)</span></div>
+<div class="fact"><b>5.7 × 10⁻¹⁶</b><span>metres: largest edited FK position error (UR5)</span></div>
 <div class="fact"><b>550×</b><span>faster UR5 dynamics, CasADi vs MATLAB</span></div>
 <div class="fact"><b>314</b><span>automated tests, CI on Ubuntu and Windows</span></div>
 </div>
 
-<h2>The problem</h2>
-<p>Open-source robots are almost always published as <strong>URDF</strong>: an XML tree of links and joints. Robotics courses, textbooks and a lot of classical analysis use <strong>Denavit–Hartenberg (DH)</strong> parameters instead, a compact four-number-per-joint table. Converting between the two by hand is slow and easy to get wrong.</p>
-<p>There is a second, subtler problem. A DH model is not unique: the same robot admits many valid frame placements, and engineers often want to move a frame to a more convenient spot. Move it the wrong way and the table still looks reasonable, but the end-effector now lands somewhere else. Nothing warns you.</p>
+<figure class="wide">
+<img src="img/urdf2dt/desktop-app.webp" alt="URDF2DT desktop app: robot structure tree on the left, a 3D SCARA robot with DH frames in the centre, joint sliders on the right and the accepted Standard-DH table at the bottom" width="1500" height="940" loading="eager"/>
+<figcaption>The desktop app with the four-axis SCARA: robot tree, live joint sliders, the 3D model with its DH frames, and the Standard-DH table with every frame accepted. The status bar confirms the last edit was validated with adjacent compensation.</figcaption>
+</figure>
+
+<h2 id="the-problem">The problem</h2>
+<p>Open-source robots are almost always published as <dfn>URDF</dfn> (Unified Robot Description Format): an XML tree of links and the joints between them. Robotics courses, textbooks and a lot of classical analysis use <dfn>Denavit–Hartenberg (DH) parameters</dfn> instead, a compact table with four numbers per joint that places a coordinate frame on each joint axis. Converting between the two by hand is slow and easy to get wrong.</p>
+<p>There is a second, subtler problem. A DH model is not unique: the same robot admits many valid frame placements, and engineers often want to move a frame somewhere more convenient. Move it the wrong way and the table still looks reasonable, but the robot's <dfn>forward kinematics</dfn> (where the end-effector ends up for a given set of joint angles) has changed. Nothing warns you.</p>
 <p><strong>Research question:</strong> can a researcher change a serial robot's Standard-DH frame convention within geometrically legal freedoms while preserving its URDF forward kinematics?</p>
 
-<h2>How it works</h2>
-<pre>URDF file ─▶ bounded XML + structural validation ─▶ ordered serial chain
-          ─▶ automatic Standard-DH solver ─▶ immutable reference model
-          ─▶ editing session: classify axes ─▶ legal edit ─▶ compensate neighbours
-          ─▶ local geometry checks ─▶ accept frame ─▶ sampled URDF-vs-DH FK
-          ─▶ validated JSON session bundle ─▶ reload re-runs every check</pre>
+<h2 id="how-it-works">How it works</h2>
+<figure>
+<svg viewBox="0 0 640 562" role="img" aria-label="Pipeline: URDF file, validate and parse, automatic DH solver, editing session, local checks, sampled forward-kinematics check, session bundle; reload re-runs the checks" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Inter,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#86868b"/></marker></defs><rect x="110" y="16" width="420" height="56" rx="12" fill="#161617" stroke="rgba(255,255,255,.16)" stroke-width="1"/><text x="130" y="40" fill="#f5f5f7" font-size="15" font-weight="600">URDF file</text><text x="130" y="59" fill="#a1a1a6" font-size="13">exact bytes and SHA-256 kept</text><path d="M320.0 74V90" stroke="#86868b" stroke-width="1.5" marker-end="url(#ah)"/><rect x="110" y="94" width="420" height="56" rx="12" fill="#161617" stroke="rgba(255,255,255,.16)" stroke-width="1"/><text x="130" y="118" fill="#f5f5f7" font-size="15" font-weight="600">Validate and parse</text><text x="130" y="137" fill="#a1a1a6" font-size="13">one ordered serial chain</text><path d="M320.0 152V168" stroke="#86868b" stroke-width="1.5" marker-end="url(#ah)"/><rect x="110" y="172" width="420" height="56" rx="12" fill="#161617" stroke="rgba(255,255,255,.16)" stroke-width="1"/><text x="130" y="196" fill="#f5f5f7" font-size="15" font-weight="600">Automatic DH solver</text><text x="130" y="215" fill="#a1a1a6" font-size="13">immutable reference model</text><path d="M320.0 230V246" stroke="#86868b" stroke-width="1.5" marker-end="url(#ah)"/><rect x="110" y="250" width="420" height="56" rx="12" fill="#1d1d1f" stroke="#ff2d3a" stroke-width="1.5"/><text x="130" y="274" fill="#f5f5f7" font-size="15" font-weight="600">Editing session</text><text x="130" y="293" fill="#a1a1a6" font-size="13">classify axes · legal edit · compensate neighbours</text><path d="M320.0 308V324" stroke="#86868b" stroke-width="1.5" marker-end="url(#ah)"/><rect x="110" y="328" width="420" height="56" rx="12" fill="#161617" stroke="rgba(255,255,255,.16)" stroke-width="1"/><text x="130" y="352" fill="#f5f5f7" font-size="15" font-weight="600">Local checks</text><text x="130" y="371" fill="#a1a1a6" font-size="13">five checks on every accepted frame</text><path d="M320.0 386V402" stroke="#86868b" stroke-width="1.5" marker-end="url(#ah)"/><rect x="110" y="406" width="420" height="56" rx="12" fill="#161617" stroke="rgba(255,255,255,.16)" stroke-width="1"/><text x="130" y="430" fill="#f5f5f7" font-size="15" font-weight="600">Sampled FK check</text><text x="130" y="449" fill="#a1a1a6" font-size="13">50 poses, URDF vs edited DH</text><path d="M320.0 464V480" stroke="#86868b" stroke-width="1.5" marker-end="url(#ah)"/><rect x="110" y="484" width="420" height="56" rx="12" fill="#161617" stroke="rgba(255,255,255,.16)" stroke-width="1"/><text x="130" y="508" fill="#f5f5f7" font-size="15" font-weight="600">Session bundle</text><text x="130" y="527" fill="#a1a1a6" font-size="13">reload re-runs every check</text><path d="M530 512.0H570V434.0H536" fill="none" stroke="#86868b" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#ah)"/><text x="580" y="477.0" fill="#86868b" font-size="12">reload</text><path d="M110 356.0H70V278.0H104" fill="none" stroke="#86868b" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#ah)"/><text x="60" y="321.0" fill="#86868b" font-size="12" text-anchor="end">next frame</text></svg>
+<figcaption>The pipeline. Frames are accepted one at a time through the editing loop, and a saved session is never trusted on reload: every check runs again.</figcaption>
+</figure>
 <ul>
 <li><strong>Input you can trust.</strong> The tool keeps the exact URDF bytes and their SHA-256 digest, validates structure before parsing, and extracts one user-selected serial path from the robot tree. Fixed joints contribute transforms; revolute, continuous and prismatic joints become DH rows.</li>
 <li><strong>An immutable reference.</strong> The automatic solver produces a baseline model that is never modified. All editing happens on a separate working copy, so you can always compare against, or restore, the original.</li>
-<li><strong>One convention, stated exactly.</strong> Standard DH, <code>A_i(q) = Rz(θ_i) · Tz(d_i) · Tx(a_i) · Rx(α_i)</code>, with base and tool transforms included. Revolute joints vary θ, prismatic joints vary d, and joint signs and zero offsets are preserved.</li>
-<li><strong>Usable without a GUI.</strong> The parser, solver and session run headlessly, so the same engine serves the desktop app, Jupyter notebooks and a CLI.</li>
+<li><strong>Usable without a GUI.</strong> The parser, solver and session run headlessly, so the same engine serves the desktop app, Jupyter notebooks and a command-line interface.</li>
 </ul>
+<p>The convention is Standard DH, with base and tool transforms included. Each joint <span class="imath"><i>i</i></span> contributes</p>
+<span class="math"><i>A<sub>i</sub></i>(<i>q</i>) = <i>R<sub>z</sub></i>(<i>θ<sub>i</sub></i>) · <i>T<sub>z</sub></i>(<i>d<sub>i</sub></i>) · <i>T<sub>x</sub></i>(<i>a<sub>i</sub></i>) · <i>R<sub>x</sub></i>(<i>α<sub>i</sub></i>)</span>
+<p>Revolute joints vary <span class="imath"><i>θ</i></span>, prismatic joints vary <span class="imath"><i>d</i></span>, and joint signs and zero offsets are preserved.</p>
+<figure>
+<img src="img/urdf2dt/ur5-frames.webp" alt="UR5 kinematic scene showing URDF frames as dashed axes and DH frames F0 to F6 as solid arrows along the arm" width="1200" height="857" loading="lazy"/>
+<figcaption>The automatic DH model for the UR5. DH frames F0–F6 (solid arrows) sit on the URDF joint axes (dotted gold); URDF frames are dashed.</figcaption>
+</figure>
 
-<h2>Editing only what geometry allows</h2>
+<h2 id="editing-only-what-geometry-allows">Editing only what geometry allows</h2>
 <p>The core idea is that the relation between two consecutive joint axes decides which frame moves are legal. URDF2DT classifies every pair and only exposes the controls that geometry permits:</p>
 <table>
 <tr><th>Axis relation</th><th>Allowed edit</th></tr>
@@ -54,9 +77,11 @@
 <tr><td>Skew</td><td>None: the frame is fixed, confirm it</td></tr>
 <tr><td>Borderline, within tolerance</td><td>Locked for review: no edit until resolved</td></tr>
 </table>
-<p>When an edit is allowed, the frame moves as <code>T_i' = T_i · Tz(δ) · Rz(φ)</code>. The solver then <strong>re-factors that row and the next one</strong> so every other frame stays exactly where it was; at the last frame it compensates the tool transform instead. Borderline cases are deliberately refused rather than silently "fixed", because a near-parallel decision made by rounding is exactly the kind of error the tool exists to prevent.</p>
+<p>When an edit is allowed, the selected frame moves as</p>
+<span class="math"><i>T<sub>i</sub></i>′ = <i>T<sub>i</sub></i> · <i>T<sub>z</sub></i>(<i>δ</i>) · <i>R<sub>z</sub></i>(<i>φ</i>)</span>
+<p>The solver then <strong>re-factors that row and the next one</strong> so every other frame stays exactly where it was; at the last frame it compensates the tool transform instead. Borderline cases are deliberately refused rather than silently "fixed", because a near-parallel decision made by rounding is exactly the kind of error the tool exists to prevent.</p>
 
-<h2>Checks at every step</h2>
+<h2 id="checks-at-every-step">Checks at every step</h2>
 <h3>Local checks, on every accepted frame</h3>
 <table>
 <tr><th>Check</th><th>What it guarantees</th></tr>
@@ -67,28 +92,36 @@
 <tr><td><code>edit_space</code></td><td>Every non-zero control was actually permitted by the current classification</td></tr>
 </table>
 <h3>Global check, on the whole robot</h3>
-<p>Forward kinematics from the URDF and from the edited DH model are compared over <strong>50 sampled poses</strong> (fixed seed 42, the zero pose always included, joint limits respected), reporting worst-case position error in metres and orientation error in radians against tolerances of 1e-4 m and 1e-4 rad.</p>
+<p>Forward kinematics from the URDF and from the edited DH model are compared over <strong>50 sampled poses</strong> (fixed seed 42, the zero pose always included, joint limits respected), reporting the worst-case position error in metres and orientation error in radians against tolerances of 10⁻⁴ m and 10⁻⁴ rad.</p>
 <h3>A session you can audit</h3>
-<p>Frames are accepted <strong>in order</strong>: a frame unlocks only when its predecessors are accepted, only one proposal can be pending, rejected proposals are kept in history, and a failed check never half-commits a change. Accepting a changed frame invalidates the ones after it. Sessions export as a schema-versioned bundle (model, edit history, validation report, configuration) and <strong>reloading re-runs forward kinematics</strong> rather than trusting the saved result.</p>
+<p>Frames are accepted <strong>in order</strong>: a frame unlocks only when its predecessors are accepted, only one proposal can be pending, rejected proposals are kept in history, and a failed check never half-commits a change. Accepting a changed frame invalidates the ones after it. Sessions export as a schema-versioned bundle (model, edit history, validation report, configuration), and <strong>reloading re-runs forward kinematics</strong> rather than trusting the saved result.</p>
 
-<h2>Dynamics</h2>
+<h2 id="dynamics">Dynamics</h2>
 <p>Link masses, centres of mass and inertia tensors are mapped into the DH frames, and closed-form <strong>Euler–Lagrange dynamics</strong> are generated both symbolically and with CasADi. For the UR5, the CasADi model evaluates <strong>550× faster</strong> than the MATLAB Symbolic Math Toolbox, and its torques match a Simscape Multibody model imported from the same URDF within <strong>0.86% NRMSE</strong>.</p>
 
-<h2>Experiments</h2>
+<h2 id="experiments">Experiments</h2>
 <p>All experiments ran on two independent UR5 descriptions (the bundled fixture and a supervisor-provided one) with identical controls, and every swept value started a fresh session and passed through the real acceptance gates.</p>
 <table>
 <tr><th>Experiment</th><th>What changed</th><th>Result</th></tr>
-<tr><td>Classification sensitivity</td><td>Parallel threshold from 1e-6 to 1e-4</td><td>No classification changes</td></tr>
+<tr><td>Classification sensitivity</td><td>Parallel threshold from 10⁻⁶ to 10⁻⁴</td><td>No classification changes</td></tr>
 <tr><td>Legal edit sweep</td><td>21 values per freedom, translations ±1 m, rotations ±π</td><td>84 / 84 passed</td></tr>
 <tr><td>Sampling density</td><td>10, 50 and 200 poses</td><td>All combinations passed</td></tr>
 <tr class="best"><td>Negative control</td><td>A deliberate 1 mm error injected into one link length</td><td>Failed at every density, as it should</td></tr>
 <tr><td>Synthetic boundaries</td><td>Three threshold families, eight factors each</td><td>24 probes recorded with review locks</td></tr>
 </table>
+<figure class="wide plot">
+<img src="img/urdf2dt/edit-sweep.webp" alt="Eight plots: maximum position error (around 3 to 6 times 10 to the minus 16 metres) and orientation error (around 2 to 3 times 10 to the minus 8 radians) across 21 edit values for F2 translation, F3 translation, F6 rotation and F6 translation" width="1600" height="700" loading="lazy"/>
+<figcaption>Legal-edit sweep on the UR5: maximum error over 50 fixed poses for each of the 84 edits. Position errors stay between 2.4 and 5.7 × 10⁻¹⁶ m and orientation errors between 2.1 and 3.0 × 10⁻⁸ rad: floating-point round-off, not real deviation.</figcaption>
+</figure>
 <p>Across the 84 legal edits the largest residuals were <strong>5.69 × 10⁻¹⁶ m</strong> and <strong>2.98 × 10⁻⁸ rad</strong>, which is floating-point round-off (the orientation metric itself has a floor near 10⁻⁸ rad). The negative control matters as much as the passes: it shows the checks catch a real 1 mm mistake rather than approving everything.</p>
+<figure class="plot">
+<img src="img/urdf2dt/sample-density.webp" alt="Log-scale plot: automatic and edited models stay near 10 to the minus 16 metres at 10, 50 and 200 poses, while the negative control sits at 10 to the minus 3 metres" width="1600" height="640" loading="lazy"/>
+<figcaption>Sampling density with the negative control. The automatic and edited models stay near 10⁻¹⁶ m at every density; the deliberately broken model sits at 10⁻³ m (the injected 1 mm), about 12 orders of magnitude higher.</figcaption>
+</figure>
 <h3>Beyond the UR5</h3>
-<p>To show it was not tuned to one robot, I tested a structurally different <strong>four-axis RRPR SCARA</strong> with a downward prismatic joint, antiparallel axes and non-trivial base and tool transforms, with no changes to the production solver. Against an independent analytic calculation over 200 poses, the maximum matrix-element residual was <strong>7.77 × 10⁻¹⁶</strong>. In the paper, forward-kinematics position errors stayed at round-off level (<strong>≤ 4.07 × 10⁻¹³ m</strong>) across six manipulators: UR5, Franka Panda, a SolidWorks-exported Quanser QArm, the RRPR SCARA and two teaching models.</p>
+<p>To show it was not tuned to one robot, I tested a structurally different <strong>four-axis RRPR SCARA</strong> with a downward prismatic joint, antiparallel axes and non-trivial base and tool transforms, with no changes to the production solver. Against an independent analytic calculation over 200 poses, the largest matrix-element error was <strong>7.77 × 10⁻¹⁶</strong>. In the paper, forward-kinematics position errors stayed at round-off level (<strong>≤ 4.07 × 10⁻¹³ m</strong>) across six manipulators: UR5, Franka Panda, a SolidWorks-exported Quanser QArm, the RRPR SCARA and two teaching models.</p>
 
-<h2>Built to be used, not just published</h2>
+<h2 id="built-to-be-used">Built to be used</h2>
 <ul>
 <li><strong>Native desktop app</strong> (Qt and VTK/PyVista): live joint sliders, constrained DH previews, robot meshes, a searchable robot hierarchy, chain selection, geometric axis flips, a live FK calculator, portable projects, recovery and reporting, light and dark themes.</li>
 <li><strong>Windows release candidate (v1.0)</strong>: a standalone build that runs without Python, shipped with a SHA-256 checksum and curated example robots (serial arm, SCARA, two-branch robot) with exercises and FK answers.</li>
@@ -96,7 +129,7 @@
 <li><strong>Testing</strong>: 314 automated tests and type checks across 38 source files, with continuous integration on Ubuntu (Python 3.10 and 3.12) and Windows (Python 3.12).</li>
 </ul>
 
-<h2>Honest scope</h2>
+<h2 id="honest-scope">Honest scope</h2>
 <ul>
 <li>Sampled forward kinematics is strong evidence, not a proof over the whole joint space. The tests are regression evidence, not formal verification.</li>
 <li>One selected serial chain is solved at a time: closed loops, floating or planar joints and mimic coupling are out of scope.</li>
@@ -104,11 +137,35 @@
 <li>This is a computational study of idealized kinematics, not a measurement of physical robot accuracy.</li>
 </ul>
 
-<h2>Publication</h2>
+<h2 id="publication">Publication</h2>
 <p><strong>“URDF2DT: Bridging Open-Source Robot Descriptions and Classical Kinematic Conventions.”</strong> Abdelrahman Ihab, Mohamed Ahmed Abdalfattah, Ahmed Asker · E-JUST and Mansoura University. Accepted at the 14th International Japan-Africa Conference on Electronics, Communications and Computations (JAC-ECC 2026), to appear in IEEE Xplore.</p>
+<div class="cite"><pre id="bibtex">@inproceedings{ihab2026urdf2dt,
+  title     = {URDF2DT: Bridging Open-Source Robot Descriptions
+               and Classical Kinematic Conventions},
+  author    = {Ihab, Abdelrahman and Abdalfattah, Mohamed Ahmed
+               and Asker, Ahmed},
+  booktitle = {14th International Japan-Africa Conference on
+               Electronics, Communications and Computations (JAC-ECC)},
+  year      = {2026},
+  note      = {Accepted; to appear in IEEE Xplore}
+}</pre><button class="copy" type="button" data-target="bibtex" aria-label="Copy BibTeX citation">Copy</button></div>
 
 <div class="links"><a class="pill primary" href="https://github.com/Abdelrahman-288/URDF2DT">Code on GitHub</a><a class="pill ghost" href="https://github.com/Abdelrahman-288/URDF2DT/releases/tag/v1.0">Windows release ›</a><a class="pill ghost" href="../#research">Publications ›</a></div>
+<nav class="pn" aria-label="More case studies"><a class="prev" href="../projects/nautix.html"><small>‹ Previous case study</small>Nautix — MATE ROV 2026</a><a class="next" href="../projects/kaggle-fraud.html"><small>Next case study ›</small>Credit card fraud — Kaggle S6E11</a></nav>
 </main>
+</div>
 <footer>Abdelrahman Ihab · Alexandria, Egypt · <a href="../">abdelrahman-288.github.io</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const t=document.getElementById(b.dataset.target).textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='Copied';}catch(e){b.textContent='Select and copy';}
+  setTimeout(()=>{b.textContent='Copy';},1600);
+}));
+const links=[...document.querySelectorAll('.toc a')];
+if(links.length&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id));}),{rootMargin:'-20% 0px -70% 0px'});
+  document.querySelectorAll('main h2[id]').forEach(h=>io.observe(h));
+}
+</script>
 </body>
 </html>

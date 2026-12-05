@@ -49,7 +49,20 @@
 </ul>
 <div class="note">Next: for the 2027 season I moved to Vortex Robotics' Explorer team, <strong>Titans</strong>, where I lead the 6-person computer vision team.</div>
 <div class="links"><a class="pill primary" href="https://github.com/Abdelrahman-288/Mate-ROV-Pioneer-2026">Code on GitHub</a><a class="pill ghost" href="../#projects">All projects ›</a></div>
+<nav class="pn" aria-label="More case studies"><a class="next" href="../projects/urdf2dt.html"><small>Next case study ›</small>URDF2DT</a></nav>
 </main>
 <footer>Abdelrahman Ihab · Alexandria, Egypt · <a href="../">abdelrahman-288.github.io</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const t=document.getElementById(b.dataset.target).textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='Copied';}catch(e){b.textContent='Select and copy';}
+  setTimeout(()=>{b.textContent='Copy';},1600);
+}));
+const links=[...document.querySelectorAll('.toc a')];
+if(links.length&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id));}),{rootMargin:'-20% 0px -70% 0px'});
+  document.querySelectorAll('main h2[id]').forEach(h=>io.observe(h));
+}
+</script>
 </body>
 </html>

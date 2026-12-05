@@ -45,3 +45,53 @@ footer{max-width:760px;margin:0 auto;padding:32px 24px 48px;border-top:1px solid
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.rise{animation:none}}
 @media(max-width:600px){main{padding-top:64px}h2{margin-top:48px}}
+
+/* ---------- figures ---------- */
+figure{margin:32px 0 40px}
+figure img,figure svg{display:block;width:100%;height:auto;border-radius:16px;background:var(--bg2)}
+figure.plot img{background:#fff;padding:12px}
+figcaption{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.45}
+figure.wide{margin-left:-80px;margin-right:-80px}
+@media(max-width:920px){figure.wide{margin-left:0;margin-right:0}}
+
+/* ---------- 30-second summary ---------- */
+.tldr{background:var(--bg2);border-radius:20px;padding:24px 28px;margin:0 0 48px}
+.tldr h2{margin:0 0 12px;font-size:14px;color:var(--muted);font-weight:500;letter-spacing:-.01em}
+.tldr dl{display:grid;grid-template-columns:88px 1fr;gap:10px 16px;margin:0}
+.tldr dt{color:var(--muted);font-size:15px}
+.tldr dd{color:var(--text);font-size:17px;margin:0}
+.meta{font-size:14px;color:var(--muted);margin:-28px 0 40px}
+dfn{font-style:normal;color:var(--text);font-weight:500}
+
+/* ---------- math ---------- */
+.math{display:block;text-align:center;font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:21px;color:var(--text);background:var(--bg2);border-radius:16px;padding:20px 16px;margin:16px 0 24px;letter-spacing:0}
+.math i{font-style:italic}
+.imath{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.05em;color:var(--text);letter-spacing:0}
+
+/* ---------- citation ---------- */
+.cite{position:relative;margin:16px 0 24px}
+.cite pre{margin:0;padding-right:96px;white-space:pre}
+.copy{position:absolute;top:12px;right:12px;font-family:var(--sans);font-size:13px;color:var(--text);background:var(--bg3);border:1px solid var(--border2);border-radius:980px;padding:6px 14px;cursor:pointer;transition:background-color .2s var(--ease)}
+.copy:hover{background:#2c2c2e}
+
+/* ---------- previous / next ---------- */
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:72px}
+.pn a{display:block;background:var(--bg2);border-radius:20px;padding:20px 24px;color:var(--text);transition:background-color .2s var(--ease)}
+.pn a:hover{background:var(--bg3);text-decoration:none}
+.pn small{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.pn .next{text-align:right;grid-column:2}
+
+/* ---------- table of contents (desktop) ---------- */
+.toc{display:none}
+@media(min-width:1180px){
+  .layout{display:grid;grid-template-columns:200px minmax(0,760px);gap:56px;max-width:1016px;margin:0 auto;padding:0 24px}
+  .layout main{margin:0;padding-left:0;padding-right:0}
+  .toc{display:block;position:sticky;top:96px;align-self:start;margin-top:96px;font-size:14px}
+  .toc p{color:var(--muted);margin-bottom:12px;font-size:13px}
+  .toc a{display:block;color:var(--muted);padding:6px 0 6px 12px;border-left:1px solid var(--border2);transition:color .2s var(--ease),border-color .2s var(--ease)}
+  .toc a:hover{color:var(--text);text-decoration:none}
+  .toc a.on{color:var(--text);border-left-color:var(--accent)}
+}
+h2[id]{scroll-margin-top:72px}
+.facts.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:1180px){.layout figure.wide{margin-left:0;margin-right:-160px}}
