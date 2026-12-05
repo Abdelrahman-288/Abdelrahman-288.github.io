@@ -869,6 +869,65 @@ footer span{color:var(--muted2)}
 .project-card.clamped .project-bullets li:nth-child(n+3){display:none}
 .more-toggle{font-family:var(--sans);font-size:14px;letter-spacing:-.01em;color:var(--accent);background:none;border:none;padding:0;margin:-4px 0 16px;cursor:pointer}
 .more-toggle:hover{color:#ff4752;text-decoration:underline}
+
+/* =====================================================================
+   ANIMATION LAYER — mask reveals, pinned figures, morphs, scroll-aware nav
+   ===================================================================== */
+/* 1 · hero name rises from behind an edge, line by line */
+.hero-name{opacity:1;animation:none}
+.mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.rise{display:inline-block;transform:translateY(110%);animation:maskRise .9s var(--ease) forwards;animation-delay:calc(.15s + var(--d,0s))}
+@keyframes maskRise{to{transform:none}}
+
+/* 4 · section titles use the same reveal when they scroll in */
+.section-label{opacity:1;transform:none;transition:none}
+.section-label .rise-s{display:inline-block;transform:translateY(110%);transition:transform .9s var(--ease)}
+.section-label.vis .rise-s{transform:none}
+
+/* 2 · research figures stay pinned while the paper scrolls past */
+.pub-card{overflow:clip}
+@media(min-width:900px){
+  .pub-grid>.pub-result,.pub-grid>div:last-child{position:sticky;top:calc(var(--nav-h) + 32px)}
+}
+
+/* 3 · certificate viewer morphs from its card (animated in script) */
+.cert-modal,.cert-modal-backdrop.open .cert-modal{transition:none;transform:none;transform-origin:0 0}
+
+/* 6 · nav slides away while reading down, returns on any scroll up */
+nav{transition:transform .4s var(--ease),background-color .3s var(--ease)}
+nav.nav-hidden{transform:translateY(-100%)}
+
+/* 7 · the experience card in the middle of the screen is the current one */
+.tl-item.current .tl-card{background:var(--bg3);border-color:var(--border)}
+.tl-item.current::before{background:var(--accent);border-color:var(--accent)}
+.tl-item::before{transition:background-color .3s var(--ease),border-color .3s var(--ease)}
+
+/* 8 · award photos drift in very slowly while shown, then cross-fade */
+.slide img{transform:scale(1);transition:transform 6s linear}
+.slide.active img{transform:scale(1.03)}
+
+/* 9 · a faint light follows the pointer across cards (desktop only) */
+@media(hover:hover) and (pointer:fine){
+  .project-card::after,.skill-card::after{content:'';display:block;position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.055),transparent 45%);opacity:0;transition:opacity .3s var(--ease)}
+  .project-card:hover::after,.skill-card:hover::after{opacity:1}
+}
+
+/* 10 · back to top */
+.to-top{position:fixed;right:24px;bottom:24px;z-index:90;width:44px;height:44px;border-radius:50%;border:1px solid var(--border2);
+  background:rgba(29,29,31,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--text);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(8px);pointer-events:none;
+  transition:opacity .3s var(--ease),transform .3s var(--ease),background-color .2s var(--ease)}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:rgba(44,44,46,.9)}
+.to-top:active{transform:scale(.94)}
+
+@media(prefers-reduced-motion:reduce){
+  .rise,.section-label .rise-s{transform:none;animation:none;transition:none}
+  nav,nav.nav-hidden{transform:none;transition:none}
+  .slide img,.slide.active img{transform:none;transition:none}
+  .to-top{transition:none}
+}
 </style>
 </head>
 <body>
@@ -896,7 +955,7 @@ footer span{color:var(--muted2)}
 <section id="hero">
 <div class="hero-inner">
 <p class="hero-eyebrow">Computer Engineering · E-JUST · Alexandria, Egypt</p>
-<h1 class="hero-name">Abdelrahman<br/><em data-text="Ihab">Ihab</em></h1>
+<h1 class="hero-name"><span class="mask"><span class="rise">Abdelrahman</span></span><br/><span class="mask"><span class="rise" style="--d:.14s"><em>Ihab</em></span></span></h1>
 <p class="hero-tagline">
       <span class="hl">Computer Vision Lead</span> at Vortex Robotics, leading vision for the MATE ROV 2027 Explorer season.
       <strong>MATE ROV 2026 regional champion · 2 papers · Kaggle rank 162</strong>
@@ -2077,7 +2136,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCertModal(null,
   }
   if(!reduce&&'IntersectionObserver' in window){
     const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countUp(e.target);cio.unobserve(e.target);}}),{threshold:.6});
-    document.querySelectorAll('.stat-n,.project-metric').forEach(el=>cio.observe(el));
+    document.querySelectorAll('.stat-n,.project-metric,.pub-result-n').forEach(el=>cio.observe(el));
   }
 
   const tw=document.querySelector('.timeline-wrap');
@@ -2210,6 +2269,108 @@ document.querySelectorAll('#projects .project-card').forEach(card=>{
   b.addEventListener('click',()=>{card.classList.toggle('clamped');label();});
   ul.after(b);
 });
+
+/* ============================================================
+   ANIMATION LAYER
+   ============================================================ */
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EASE='cubic-bezier(.16,1,.3,1)';
+
+  // 4 · section titles: wrap text so it can rise from behind its own edge
+  document.querySelectorAll('.section-label').forEach(l=>{
+    if(l.querySelector('.rise-s'))return;
+    const t=l.innerHTML; l.innerHTML='<span class="mask"><span class="rise-s">'+t+'</span></span>';
+  });
+
+  // 3 · certificate viewer grows out of the clicked card and shrinks back into it
+  let lastCard=null;
+  document.addEventListener('click',e=>{const c=e.target.closest('.cert-img-card');if(c)lastCard=c;},true);
+  const modalEl=()=>document.querySelector('#certModal .cert-modal');
+  function flip(card,modal,reverse){
+    const a=card.getBoundingClientRect(), b=modal.getBoundingClientRect();
+    const from=`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`;
+    const frames=[{transform:from,opacity:.4},{transform:'none',opacity:1}];
+    return modal.animate(reverse?frames.reverse():frames,{duration:reverse?320:480,easing:EASE,fill:reverse?'forwards':'none'});
+  }
+  if(typeof window.openCertModal==='function'){
+    const open=window.openCertModal;
+    window.openCertModal=function(){
+      open.apply(this,arguments);
+      const m=modalEl();
+      if(reduce||!m)return;
+      if(lastCard&&lastCard.isConnected)flip(lastCard,m,false);
+      else m.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:400,easing:EASE});
+    };
+  }
+  if(typeof window.closeCertModal==='function'){
+    const close=window.closeCertModal;
+    let closing=false;
+    window.closeCertModal=function(e,force){
+      const bd=document.getElementById('certModal');
+      const will=force||!e||e.target===bd;
+      const m=modalEl();
+      if(!will||closing||reduce||!m||!bd.classList.contains('open')||!lastCard||!lastCard.isConnected){if(will)close(e,true);return;}
+      closing=true;
+      let done=false;
+      const finish=()=>{if(done)return;done=true;close(e,true);m.getAnimations().forEach(x=>x.cancel());closing=false;};
+      flip(lastCard,m,true).onfinish=finish;
+      setTimeout(finish,420); // never leave the viewer open if the animation is paused
+    };
+  }
+
+  // 10 · back to top button
+  const top=document.createElement('button');
+  top.type='button';top.className='to-top';top.setAttribute('aria-label','Back to top');
+  top.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  top.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+  document.body.appendChild(top);
+
+  // 6 · nav hides on scroll down, returns on scroll up · 10 · top button visibility
+  const nav=document.getElementById('navbar')||document.querySelector('nav');
+  const menu=document.getElementById('nav-links');
+  let lastY=scrollY, ticking=false;
+  function onScroll(){
+    ticking=false;
+    const y=scrollY;
+    if(nav&&!reduce){
+      const menuOpen=menu&&menu.classList.contains('open');
+      if(y>innerHeight*.5&&y>lastY+6&&!menuOpen)nav.classList.add('nav-hidden');
+      else if(y<lastY-6||y<innerHeight*.5)nav.classList.remove('nav-hidden');
+    }
+    top.classList.toggle('show',y>innerHeight);
+    lastY=y;
+  }
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
+  // a nav link click should never leave the bar hidden over the target
+  document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>nav&&nav.classList.remove('nav-hidden')));
+  onScroll();
+
+  // 7 · the experience card in the middle of the viewport is "current"
+  if('IntersectionObserver' in window){
+    const items=[...document.querySelectorAll('.tl-item')];
+    const io=new IntersectionObserver(es=>es.forEach(e=>{
+      if(e.isIntersecting){items.forEach(i=>i.classList.toggle('current',i===e.target));}
+    }),{rootMargin:'-45% 0px -45% 0px'});
+    items.forEach(i=>io.observe(i));
+  }
+
+  // 9 · pointer light on cards
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.querySelectorAll('.project-card,.skill-card').forEach(c=>c.addEventListener('pointermove',e=>{
+      const r=c.getBoundingClientRect();
+      c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');
+    }));
+  }
+
+  // 5 · Show more: revealed bullets fade and rise into place
+  if(!reduce)document.addEventListener('click',e=>{
+    const b=e.target.closest('.more-toggle'); if(!b)return;
+    const card=b.closest('.project-card'); if(card.classList.contains('clamped'))return;
+    [...card.querySelectorAll('.project-bullets li')].slice(2).forEach((li,i)=>
+      li.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:380,delay:i*45,easing:EASE,fill:'backwards'}));
+  });
+})();
 </script>
 </body>
 </html>
