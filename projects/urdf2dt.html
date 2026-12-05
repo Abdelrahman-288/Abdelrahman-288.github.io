@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#000000"/>
+<meta name="color-scheme" content="dark"/>
+<title>URDF2DT — Abdelrahman Ihab</title>
+<meta name="description" content="URDF2DT turns a robot's URDF into a Standard Denavit–Hartenberg model and keeps forward kinematics exact while engineers edit frames. Accepted at IEEE JAC-ECC 2026."/>
+<meta property="og:title" content="URDF2DT — Abdelrahman Ihab"/>
+<meta property="og:description" content="URDF2DT turns a robot's URDF into a Standard Denavit–Hartenberg model and keeps forward kinematics exact while engineers edit frames. Accepted at IEEE JAC-ECC 2026."/>
+<meta property="og:image" content="https://abdelrahman-288.github.io/og.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="stylesheet" href="../assets/article.css"/>
+</head>
+<body>
+<header class="bar"><a class="home" href="../">Abdelrahman</a><a href="../#projects">All projects</a></header>
+<main class="rise">
+<p class="eyebrow">Case study · Robotics · Research software</p>
+<h1>URDF2DT</h1>
+<p class="lede">An open-source tool and desktop app that turns a robot's URDF description into a Standard Denavit–Hartenberg model, then lets engineers edit frames without ever breaking the robot's kinematics.</p>
+<div class="facts">
+<div class="fact"><b>≤ 4.07e-13 m</b><span>FK position error on six arms</span></div>
+<div class="fact"><b>550×</b><span>faster UR5 dynamics, CasADi vs MATLAB</span></div>
+<div class="fact"><b>&lt; 0.86%</b><span>NRMSE vs a Simscape model</span></div>
+</div>
+
+<h2>The problem</h2>
+<p>Most open-source robots are published as <strong>URDF</strong> files, but teaching, many textbooks and classical analysis use <strong>Denavit–Hartenberg (DH)</strong> parameters. Converting by hand is slow and error-prone, and when an engineer adjusts a DH frame it is easy to silently change where the end-effector ends up.</p>
+
+<h2>Approach</h2>
+<ul>
+<li><strong>Automatic reference model.</strong> The tool extracts a user-selected serial chain from the URDF and builds a valid Standard-DH model, which stays immutable as the reference.</li>
+<li><strong>Constraint-aware editing.</strong> Engineers edit frames only within the convention's geometric freedoms. Each frame's geometry is classified, its local freedoms are reported, and ill-conditioned (near-parallel) cases are explicitly rejected instead of silently falling back.</li>
+<li><strong>Kinematics stay exact.</strong> Neighbouring frames are compensated automatically so the end-effector pose is preserved, and forward kinematics is re-checked against the original robot.</li>
+<li><strong>Dynamics.</strong> Link masses, centres of mass and inertia tensors are mapped into the DH frames, and closed-form Euler–Lagrange dynamics are generated, both symbolic and CasADi-based.</li>
+<li><strong>Usable by others.</strong> A native Qt/VTK desktop app with live joint sliders, 3D meshes and an FK calculator; a CLI; Jupyter walkthroughs (UR5, SCARA); a Windows release candidate; CI running pytest and mypy.</li>
+</ul>
+
+<h2>Results</h2>
+<table>
+<tr><th>Check</th><th class="num">Result</th></tr>
+<tr><td>Forward-kinematics position error, six manipulators (UR5, Franka Panda, Quanser QArm, RRPR SCARA, two teaching models)</td><td class="num">≤ 4.07 × 10⁻¹³ m</td></tr>
+<tr><td>UR5 dynamics runtime, CasADi vs MATLAB Symbolic Math Toolbox</td><td class="num">550× faster</td></tr>
+<tr><td>Generated UR5 torques vs a Simscape Multibody model from the same URDF</td><td class="num">&lt; 0.86% NRMSE</td></tr>
+</table>
+<p>The paper, <strong>“URDF2DT: Bridging Open-Source Robot Descriptions and Classical Kinematic Conventions”</strong>, was accepted at JAC-ECC 2026 and will appear in IEEE Xplore.</p>
+
+<h2>What's still open</h2>
+<p>A sampled forward-kinematics check is strong evidence but not a proof over the whole joint space. Testing the Windows build on a clean PC without Python, and the MATLAB reference comparisons, are listed as pending in the repository.</p>
+<div class="links"><a class="pill primary" href="https://github.com/Abdelrahman-288/URDF2DT">Code on GitHub</a><a class="pill ghost" href="../#research">Publications ›</a></div>
+</main>
+<footer>Abdelrahman Ihab · Alexandria, Egypt · <a href="../">abdelrahman-288.github.io</a></footer>
+</body>
+</html>

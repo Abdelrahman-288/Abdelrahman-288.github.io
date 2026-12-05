@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#000000"/>
+<meta name="color-scheme" content="dark"/>
+<title>Credit card fraud — Kaggle S6E11 — Abdelrahman Ihab</title>
+<meta name="description" content="How a cross-validated stack of about 290 models finished rank 162 on the private leaderboard of Kaggle Playground S6E11, up 819 places from the public board."/>
+<meta property="og:title" content="Credit card fraud — Kaggle S6E11 — Abdelrahman Ihab"/>
+<meta property="og:description" content="How a cross-validated stack of about 290 models finished rank 162 on the private leaderboard of Kaggle Playground S6E11, up 819 places from the public board."/>
+<meta property="og:image" content="https://abdelrahman-288.github.io/og.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="stylesheet" href="../assets/article.css"/>
+</head>
+<body>
+<header class="bar"><a class="home" href="../">Abdelrahman</a><a href="../#projects">All projects</a></header>
+<main class="rise">
+<p class="eyebrow">Case study · Tabular ML · Kaggle</p>
+<h1>Credit card fraud — Kaggle S6E11</h1>
+<p class="lede">A one-day sprint on a 700,000-row fraud dataset. The model mattered, but the decision that mattered most was which submission to trust.</p>
+<div class="facts">
+<div class="fact"><b>162</b><span>final private-leaderboard rank</span></div>
+<div class="fact"><b>+819</b><span>places climbed from the public board</span></div>
+<div class="fact"><b>0.95251</b><span>5-fold CV ROC AUC of the final stack</span></div>
+</div>
+
+<h2>The problem</h2>
+<p>Kaggle Playground Series S6E11: predict whether a card transaction is fraud. About 700K training rows and 300K test rows, only <strong>1.67% fraud</strong>, scored by ROC AUC. The public leaderboard uses 20% of the test set; the final ranking uses the hidden 80%.</p>
+
+<h2>Approach</h2>
+<h3>Features</h3>
+<p>The data behaved almost like a linear model in disguise, so the biggest gains came from encoding, not deeper trees. I built <strong>nested target encodings</strong> of each numeric column's exact value, integer part, decimal part and individual digits, plus categorical pairs and binned interactions, all fitted inside an inner 5-fold split to avoid leakage.</p>
+<h3>Models</h3>
+<p>GPU XGBoost, LightGBM and CatBoost; a logistic regression on the encoding logits with splines (the strongest single model I built); an MLP with periodic embeddings; and a <strong>target-first GPT-2 language model</strong> that writes the label first, then the row, and scores each row under both labels with Bayes' rule.</p>
+<h3>Stacking</h3>
+<p>Every model used the same 5-fold split, which matched the public out-of-fold predictions other competitors shared. That let me stack about <strong>290 models</strong> (mine plus public ones): each prediction is rank-transformed to a normal quantile, and an L2-regularised logistic regression combines them, fitted on GPU with PyTorch L-BFGS and scored with nested cross-validation.</p>
+<table>
+<tr><th>Stage</th><th class="num">CV AUC</th></tr>
+<tr><td>LightGBM baseline</td><td class="num">0.94567</td></tr>
+<tr><td>+ feature engineering and own-model blend</td><td class="num">0.95093</td></tr>
+<tr><td>+ public out-of-fold members</td><td class="num">0.95191</td></tr>
+<tr class="best"><td>+ GPU logistic stacker, 292 members</td><td class="num">0.95251</td></tr>
+</table>
+
+<h2>The decision that mattered</h2>
+<p>The top of the public leaderboard sat near 0.97, far above anything honest cross-validation could reach. Those scores were fitted to the 20% public slice. I picked my two final submissions by <strong>cross-validation only</strong>, even though they ranked around 980th publicly.</p>
+<p>When the private leaderboard was revealed, the stack scored <strong>0.94948</strong> and finished <strong>162nd, up 819 places</strong>, as many public-board leaders fell.</p>
+
+<h2>What didn't work</h2>
+<ul>
+<li>My own 5-fold GPT-2 member (about 5 hours of GPU time) reached 0.948 on its own but added nothing to the stack: four similar public language-model members already covered it.</li>
+<li>A gradient-boosted stacker, non-negative weights and dropping groups of public members all scored at or below the plain logistic stacker.</li>
+</ul>
+<div class="links"><a class="pill primary" href="https://github.com/Abdelrahman-288/kaggle-credit-card-fraud">Code on GitHub</a><a class="pill ghost" href="../writing/trust-your-cv.html">Read: trust your cross-validation ›</a></div>
+</main>
+<footer>Abdelrahman Ihab · Alexandria, Egypt · <a href="../">abdelrahman-288.github.io</a></footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#000000"/>
+<meta name="color-scheme" content="dark"/>
+<title>Nautix — MATE ROV 2026 — Abdelrahman Ihab</title>
+<meta name="description" content="How the Nautix ROV team's computer vision pipeline detected invasive European green crabs and won the MATE ROV 2026 Pioneer regional competition."/>
+<meta property="og:title" content="Nautix — MATE ROV 2026 — Abdelrahman Ihab"/>
+<meta property="og:description" content="How the Nautix ROV team's computer vision pipeline detected invasive European green crabs and won the MATE ROV 2026 Pioneer regional competition."/>
+<meta property="og:image" content="https://abdelrahman-288.github.io/og.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="stylesheet" href="../assets/article.css"/>
+</head>
+<body>
+<header class="bar"><a class="home" href="../">Abdelrahman</a><a href="../#projects">All projects</a></header>
+<main class="rise">
+<p class="eyebrow">Case study · Computer vision · Underwater robotics</p>
+<h1>Nautix — MATE ROV 2026</h1>
+<p class="lede">The computer vision pipeline I built as a member of Vortex Robotics' Pioneer team: finding invasive European green crabs from an underwater robot, recovering lost tracks and measuring a coral garden in real units.</p>
+<div class="facts">
+<div class="fact"><b>1st place</b><span>MATE ROV 2026 Pioneer Regional</span></div>
+<div class="fact"><b>95%+</b><span>trajectory continuity in testing</span></div>
+<div class="fact"><b>+2 awards</b><span>Best Design · Best Presentation</span></div>
+</div>
+
+<h2>The problem</h2>
+<p>The MATE ROV competition asks student teams to build a remotely operated vehicle for real ocean science tasks. One task was biodiversity monitoring: spot the <strong>European green crab</strong>, an invasive species, among other crabs, from the ROV's camera.</p>
+<p>Underwater video is hard for vision models: low visibility, colour shift, distortion and changing light. And there was very little real labelled footage of green crabs to train on.</p>
+
+<h2>Approach</h2>
+<h3>1 · Detection with too little real data</h3>
+<p>I trained a <strong>YOLOv8</strong> detector with a single class, <code>green_crab</code>. To make up for the small real dataset I built a <strong>synthetic data and augmentation pipeline</strong> (<code>synthetic_dataset.py</code> and <code>augmentation.py</code> in the repo) that generates extra labelled training images alongside the real samples. The final dataset in the repo has 750 training, 475 validation and 246 test images, each with its YOLO label file. The test images deliberately include other crab species, so the model has to tell them apart rather than detect any crab.</p>
+<h3>2 · Keeping tracks when detections drop out</h3>
+<p>Occlusion and murky water make detections flicker between frames. I added <strong>trajectory interpolation</strong> to recover the missing positions, which kept tracks over <strong>95% continuous</strong> in testing.</p>
+<h3>3 · Measuring the coral garden</h3>
+<p>For the coral task I built a photogrammetry-style <strong>3D reconstruction</strong> with spatial calibration and metric scaling, so measurements come out in real-world units usable for scientific reporting.</p>
+<pre>Underwater camera → preprocessing → YOLOv8 detection → tracking
+                  → interpolation recovery → 3D coral reconstruction → report</pre>
+
+<h2>Result</h2>
+<p>The team won <strong>1st Place, the Best Design Award and the Best Presentation Award</strong> at the MATE ROV 2026 Pioneer Regional Competition and qualified for the international competition in Canada.</p>
+
+<h2>What I'd do differently</h2>
+<ul>
+<li>Report detection metrics (precision, recall, mAP) on the held-out test set alongside the continuity figure, so the detector's quality is measured on its own.</li>
+<li>Keep a small set of real underwater clips untouched by augmentation, to check how far synthetic training transfers.</li>
+</ul>
+<div class="note">Next: for the 2027 season I moved to Vortex Robotics' Explorer team, <strong>Titans</strong>, where I lead the 6-person computer vision team.</div>
+<div class="links"><a class="pill primary" href="https://github.com/Abdelrahman-288/Mate-ROV-Pioneer-2026">Code on GitHub</a><a class="pill ghost" href="../#projects">All projects ›</a></div>
+</main>
+<footer>Abdelrahman Ihab · Alexandria, Egypt · <a href="../">abdelrahman-288.github.io</a></footer>
+</body>
+</html>

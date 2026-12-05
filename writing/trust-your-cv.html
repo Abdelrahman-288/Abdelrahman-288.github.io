@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#000000"/>
+<meta name="color-scheme" content="dark"/>
+<title>How I climbed 819 places by trusting cross-validation — Abdelrahman Ihab</title>
+<meta name="description" content="Why I ignored a 0.97 public leaderboard, picked my Kaggle submissions by cross-validation, and finished 162nd on the private board."/>
+<meta property="og:title" content="How I climbed 819 places by trusting cross-validation — Abdelrahman Ihab"/>
+<meta property="og:description" content="Why I ignored a 0.97 public leaderboard, picked my Kaggle submissions by cross-validation, and finished 162nd on the private board."/>
+<meta property="og:image" content="https://abdelrahman-288.github.io/og.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="stylesheet" href="../assets/article.css"/>
+</head>
+<body>
+<header class="bar"><a class="home" href="../">Abdelrahman</a><a href="../#projects">All projects</a></header>
+<main class="rise">
+<p class="eyebrow">Writing · December 2026</p>
+<h1>How I climbed 819 places by trusting cross-validation</h1>
+<p class="lede">On the last day of a Kaggle competition I was ranked around 980th on the public leaderboard. I chose not to chase the leaderboard, and finished 162nd.</p>
+
+<p>Kaggle's Playground S6E11 asked us to detect credit card fraud in about a million synthetic transactions. Like every Kaggle competition, it showed two scores: a <strong>public leaderboard</strong>, computed on 20% of the test set and visible all along, and a <strong>private leaderboard</strong>, computed on the other 80% and revealed only at the end. Only the private one counts.</p>
+
+<h2>The temptation</h2>
+<p>With a day to go, the public leaderboard's leaders were near <strong>0.97 AUC</strong>. My best honest model scored 0.952 in cross-validation and about the same publicly. A gap that size almost never comes from a better model. It comes from repeatedly submitting variants and keeping whichever happened to fit those particular 60,000 public rows best. Each submission leaks a little information about the public slice, and enough of them overfit to it.</p>
+<p>I could have done the same. Instead I asked one question about every change: <em>does it improve cross-validation?</em></p>
+
+<h2>What cross-validation gave me</h2>
+<p>I used one fixed 5-fold split for everything. Because it matched the split other competitors used for the out-of-fold predictions they shared publicly, I could stack my models with theirs safely: about 290 models combined by a regularised logistic regression, scored with nested cross-validation so the stacker never saw the rows it was graded on.</p>
+<p>That discipline also told me when to stop. A GPT-2 model I trained for five hours scored well alone but added nothing to the stack, and cross-validation said so plainly (0.95250 vs 0.95251). The public leaderboard would only have added noise to that decision.</p>
+
+<h2>The reveal</h2>
+<p>My two final picks were the two best by cross-validation. On the private leaderboard the stack scored <strong>0.94948</strong> and finished <strong>162nd, 819 places higher</strong> than its public rank, as many public leaders dropped below it.</p>
+
+<h2>What I took away</h2>
+<ul>
+<li><strong>Use one fold scheme everywhere.</strong> It makes every model comparable and lets you stack safely.</li>
+<li><strong>Treat the public leaderboard as a sanity check, not a target.</strong> If public and cross-validation agree, good. If public says 0.97 and cross-validation says 0.95, believe cross-validation.</li>
+<li><strong>Write down what didn't help.</strong> Half my experiments changed nothing, and knowing that early saved the day for the ones that did.</li>
+</ul>
+<p>The same rule applies outside Kaggle: a model tuned against the data you can see will disappoint on the data you can't. Validate the way you'll be judged.</p>
+<div class="links"><a class="pill primary" href="../projects/kaggle-fraud.html">Full case study</a><a class="pill ghost" href="https://github.com/Abdelrahman-288/kaggle-credit-card-fraud">Code on GitHub ›</a></div>
+</main>
+<footer>Abdelrahman Ihab · Alexandria, Egypt · <a href="../">abdelrahman-288.github.io</a></footer>
+</body>
+</html>

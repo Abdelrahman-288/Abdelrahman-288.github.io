@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://abdelrahman-288.github.io/og.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2305080c'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23ff2233'%3EAI%3C/text%3E%3C/svg%3E"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Abdelrahman Ihab","url":"https://abdelrahman-288.github.io/","email":"mailto:abdelrahmanihab2882004@gmail.com","jobTitle":"Computer Vision / ML Engineer","affiliation":{"@type":"CollegeOrUniversity","name":"Egypt-Japan University of Science and Technology (E-JUST)"},"address":{"@type":"PostalAddress","addressLocality":"Alexandria","addressCountry":"EG"},"sameAs":["https://www.linkedin.com/in/abdelrahmanihab288","https://github.com/Abdelrahman-288"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Abdelrahman Ihab","url":"https://abdelrahman-288.github.io/","email":"mailto:abdelrahmanihab2882004@gmail.com","jobTitle":"Computer Vision Lead","affiliation":{"@type":"CollegeOrUniversity","name":"Egypt-Japan University of Science and Technology (E-JUST)"},"address":{"@type":"PostalAddress","addressLocality":"Alexandria","addressCountry":"EG"},"sameAs":["https://www.linkedin.com/in/abdelrahmanihab288","https://github.com/Abdelrahman-288"],"worksFor":{"@type":"Organization","name":"Vortex Robotics"},"description":"Fifth-year Computer Engineering student at E-JUST building computer vision, machine learning, security and robotics systems. MATE ROV 2026 regional champion and author of two papers.","knowsAbout":["Computer vision","Machine learning","Cybersecurity","Robotics"],"subjectOf":[{"@type":"ScholarlyArticle","name":"Cascaded Attention Pooling in TCN–Transformer and TCN–BiLSTM Architectures for GNSS Spoofing Classification","publisher":"MedGU-26 (Springer proceedings)"},{"@type":"ScholarlyArticle","name":"URDF2DT: Bridging Open-Source Robot Descriptions and Classical Kinematic Conventions","publisher":"JAC-ECC 2026 (IEEE Xplore, to appear)"}]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -683,7 +683,7 @@ nav{padding-left:max(clamp(1rem,4vw,2.5rem),env(safe-area-inset-left));padding-r
 :root{
   --bg:#000;--bg2:#161617;--bg3:#1d1d1f;
   --border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.14);
-  --text:#f5f5f7;--muted2:#a1a1a6;--muted:#6e6e73;
+  --text:#f5f5f7;--muted2:#a1a1a6;--muted:#86868b;
   --accent:#ff2d3a;--blue:#a1a1a6;--amber:#a1a1a6;--purple:#a1a1a6;--green:#a1a1a6;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
   --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace;
@@ -928,6 +928,7 @@ nav.nav-hidden{transform:translateY(-100%)}
   .slide img,.slide.active img{transform:none;transition:none}
   .to-top{transition:none}
 }
+.project-links{gap:16px;align-items:center}
 </style>
 </head>
 <body>
@@ -1265,7 +1266,7 @@ nav.nav-hidden{transform:translateY(-100%)}
 <span class="project-badge">Computer Vision · Robotics</span>
 <h3 class="project-title">Nautix — MATE ROV 2026 (Pioneer)</h3>
 </div>
-<div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/Mate-ROV-Pioneer-2026" rel="noopener" target="_blank">GitHub ↗</a></div>
+<div class="project-links"><a class="project-link" href="projects/nautix.html">Case study ›</a> <a class="project-link" href="https://github.com/Abdelrahman-288/Mate-ROV-Pioneer-2026" rel="noopener" target="_blank">GitHub ↗</a></div>
 </div>
 <ul class="project-bullets">
 <li>Engineered a YOLOv8 object detection pipeline for European Green Crab identification using synthetic data augmentation and custom training to maximize accuracy on limited real-world data.</li>
@@ -1283,7 +1284,7 @@ nav.nav-hidden{transform:translateY(-100%)}
 <span class="project-badge">Robotics · Kinematics · Desktop App</span>
 <h3 class="project-title">URDF2DT — Constraint-Aware DH Frame Editor</h3>
 </div>
-<div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/URDF2DT" rel="noopener" target="_blank">GitHub ↗</a></div>
+<div class="project-links"><a class="project-link" href="projects/urdf2dt.html">Case study ›</a> <a class="project-link" href="https://github.com/Abdelrahman-288/URDF2DT" rel="noopener" target="_blank">GitHub ↗</a></div>
 </div>
 <ul class="project-bullets">
 <li>Built a tool that turns a robot's URDF into a Standard Denavit–Hartenberg model automatically, then lets engineers make constrained frame edits while forward kinematics is re-checked against the original robot.</li>
@@ -1294,7 +1295,7 @@ nav.nav-hidden{transform:translateY(-100%)}
 </div>
 <!-- KAGGLE CREDIT CARD FRAUD -->
 <div class="project-card" data-cat="ml">
-<div class="project-header"><div><span class="project-badge">Kaggle · Tabular ML · Ensembling</span><h3 class="project-title">Credit Card Fraud Detection — Kaggle Playground S6E11</h3></div><div class="project-links"><a class="project-link" href="https://github.com/Abdelrahman-288/kaggle-credit-card-fraud" rel="noopener" target="_blank">GitHub ↗</a></div></div>
+<div class="project-header"><div><span class="project-badge">Kaggle · Tabular ML · Ensembling</span><h3 class="project-title">Credit Card Fraud Detection — Kaggle Playground S6E11</h3></div><div class="project-links"><a class="project-link" href="projects/kaggle-fraud.html">Case study ›</a> <a class="project-link" href="https://github.com/Abdelrahman-288/kaggle-credit-card-fraud" rel="noopener" target="_blank">GitHub ↗</a></div></div>
 <ul class="project-bullets">
 <li>Finished <span class="project-metric">rank 162 on the private leaderboard</span>, climbing <span class="project-metric">819 places</span> from the public board (private ROC AUC <span class="project-metric">0.94948</span>) by selecting final submissions on honest 5-fold cross-validation instead of public-leaderboard score.</li>
 <li>Engineered nested target encodings of numeric values, digits, decimals and feature interactions over 700K transactions, and trained GPU XGBoost, LightGBM, CatBoost, logistic regression and an MLP with periodic embeddings.</li>

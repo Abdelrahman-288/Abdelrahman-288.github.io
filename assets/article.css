@@ -1,0 +1,47 @@
+/* Shared style for case studies, articles and the 404 page — matches the portfolio's design layer */
+:root{--bg:#000;--bg2:#161617;--bg3:#1d1d1f;--border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.14);
+  --text:#f5f5f7;--muted2:#a1a1a6;--muted:#86868b;--accent:#ff2d3a;--ease:cubic-bezier(.16,1,.3,1);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
+  --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000;-webkit-text-size-adjust:100%}
+body{background:#000;color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.55;letter-spacing:-.022em;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid #0a84ff;outline-offset:3px;border-radius:6px}
+.bar{position:sticky;top:0;z-index:10;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;
+  background:rgba(22,22,23,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--border)}
+.bar a{color:var(--text);font-size:14px}
+.bar .home{font-weight:600;font-size:17px}
+main{max-width:760px;margin:0 auto;padding:96px 24px 120px}
+.eyebrow{font-size:17px;color:var(--muted2);margin-bottom:12px}
+h1{font-size:clamp(40px,6vw,64px);font-weight:600;line-height:1.06;letter-spacing:-.035em;margin-bottom:20px}
+.lede{font-size:clamp(19px,2.2vw,23px);line-height:1.4;color:var(--muted2);margin-bottom:48px}
+h2{font-size:28px;font-weight:600;letter-spacing:-.025em;margin:64px 0 16px}
+h3{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:32px 0 8px}
+p{color:var(--muted2);margin-bottom:16px}
+p strong,li strong{color:var(--text);font-weight:500}
+ul,ol{color:var(--muted2);padding-left:22px;margin-bottom:16px}
+li{margin-bottom:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:0 0 48px}
+.fact{background:var(--bg2);border-radius:20px;padding:24px}
+.fact b{display:block;font-size:32px;font-weight:600;letter-spacing:-.035em;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fact span{font-size:14px;color:var(--muted2)}
+table{width:100%;border-collapse:collapse;margin:8px 0 24px;font-size:15px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-weight:500}
+td{color:var(--muted2);font-variant-numeric:tabular-nums}
+td.num{text-align:right}
+tr.best td{color:var(--text);font-weight:500}
+pre{background:var(--bg2);border-radius:16px;padding:20px 24px;overflow-x:auto;margin:8px 0 24px;font-family:var(--mono);font-size:14px;line-height:1.6;color:var(--muted2)}
+.note{background:var(--bg2);border-radius:16px;padding:20px 24px;margin:24px 0;color:var(--muted2);font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:56px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:980px;font-size:17px;transition:background-color .2s var(--ease)}
+.pill.primary{background:var(--accent);color:#fff}
+.pill.primary:hover{background:#ff4752;text-decoration:none}
+.pill.ghost{color:var(--accent)}
+footer{max-width:760px;margin:0 auto;padding:32px 24px 48px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+.rise{animation:rise .9s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.rise{animation:none}}
+@media(max-width:600px){main{padding-top:64px}h2{margin-top:48px}}
