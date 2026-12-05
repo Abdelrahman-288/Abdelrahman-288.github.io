@@ -929,65 +929,6 @@ nav.nav-hidden{transform:translateY(-100%)}
   .to-top{transition:none}
 }
 .project-links{gap:16px;align-items:center}
-
-/* =====================================================================
-   RESTRAINT LAYER — product shot, featured tiles, compact list, fewer chips
-   ===================================================================== */
-#showcase{padding-top:0;padding-bottom:96px}
-.showcase{margin:0}
-.showcase img{display:block;width:100%;height:auto;border-radius:28px;box-shadow:0 40px 120px rgba(0,0,0,.6);transform-origin:50% 0;will-change:transform}
-.showcase figcaption{text-align:center;font-size:14px;color:var(--muted);margin-top:20px}
-.showcase figcaption strong{color:var(--text);font-weight:500}
-.showcase figcaption a{color:var(--accent);text-decoration:none}
-
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:96px}
-.tile{display:flex;flex-direction:column;background:var(--bg2);border-radius:28px;overflow:hidden;color:var(--text);text-decoration:none;transition:background-color .3s var(--ease)}
-.tile:hover{background:var(--bg3)}
-.tile-wide{grid-column:1/-1;flex-direction:row;align-items:center}
-.tile-text{padding:44px 44px 28px;text-align:center}
-.tile-wide .tile-text{flex:1;text-align:left;padding:56px}
-.tile-eyebrow{font-size:14px;color:var(--muted2);margin-bottom:8px}
-.tile h3{font-size:clamp(28px,3vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.08;margin-bottom:12px;color:var(--text)}
-.tile-line{font-size:17px;color:var(--muted2);line-height:1.45;margin-bottom:16px}
-.tile-cta{font-size:17px;color:var(--accent)}
-.tile-media{margin:0 28px 28px;border-radius:20px;overflow:hidden;background:#0a0a0b;aspect-ratio:4/3}
-.tile-wide .tile-media{flex:1.1;margin:28px 28px 28px 0}
-.tile-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.tile-media.light{background:#f5f7fb}
-.tile-media.light img{object-fit:contain}
-.tile-media.chart{display:flex;align-items:center;justify-content:center;padding:16px}
-.tile-media.chart svg{width:100%;height:auto}
-.tile:hover .tile-media img{transform:scale(1.03)}
-.more-h{font-size:28px;font-weight:600;letter-spacing:-.025em;color:var(--text);margin-bottom:20px}
-
-/* compact list: one row per project, details open on click */
-.projects-list{gap:8px}
-.projects-list .project-card{padding:22px 28px}
-.projects-list .project-card:not(.open)>:not(.project-header){display:none}
-.projects-list .project-header{cursor:pointer;align-items:center;margin:0}
-.projects-list .project-header .project-title{font-size:20px;margin:0}
-.projects-list .project-header .project-badge{margin-bottom:4px}
-.projects-list .project-header{justify-content:flex-start;gap:16px}
-.projects-list .project-header>div:first-child{flex:1;min-width:0}
-.projects-list .project-header::after{content:'';flex:0 0 10px;height:10px;margin-left:16px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg) translateY(-3px);transition:transform .3s var(--ease)}
-.projects-list .project-card.open .project-header::after{transform:rotate(225deg) translateY(-3px)}
-.projects-list .project-card.open .project-header{margin-bottom:16px}
-
-/* fewer chips, red only for actions */
-.hero-badges,.project-tech,.tl-pills{display:none}
-.project-metric,.pub-result-n{color:var(--text)}
-.tl-item.current::before{background:var(--text);border-color:var(--text)}
-.hero-tagline{margin-bottom:40px}
-
-@media(max-width:900px){
-  .tiles{grid-template-columns:1fr}
-  .tile-wide{flex-direction:column}
-  .tile-wide .tile-text{text-align:center;padding:44px 32px 28px}
-  .tile-wide .tile-media{margin:0 20px 20px;align-self:stretch}
-  .tile-media{margin:0 20px 20px}
-  .showcase img{border-radius:18px}
-}
-@media(prefers-reduced-motion:reduce){.showcase img{transform:none!important}.tile-media img{transition:none}}
 </style>
 </head>
 <body>
@@ -1036,13 +977,6 @@ nav.nav-hidden{transform:translateY(-100%)}
 <div class="scroll-line"></div>
 </div>
 </div>
-</section>
-<!-- SHOWCASE -->
-<section id="showcase" aria-label="Featured work">
-<figure class="showcase">
-<a href="projects/urdf2dt.html" aria-label="URDF2DT case study"><img src="projects/img/urdf2dt/desktop-app.webp" alt="URDF2DT desktop app showing a SCARA robot with its Denavit–Hartenberg frames, joint sliders and the accepted DH table" width="1500" height="940"/></a>
-<figcaption><strong>URDF2DT</strong> · constraint-aware Denavit–Hartenberg editor · accepted at IEEE JAC-ECC 2026 · <a href="projects/urdf2dt.html">Case study ›</a></figcaption>
-</figure>
 </section>
 <!-- ABOUT -->
 <section id="about">
@@ -1316,21 +1250,6 @@ nav.nav-hidden{transform:translateY(-100%)}
 <!-- PROJECTS -->
 <section id="projects">
 <div class="section-label">Projects</div>
-<div class="tiles">
-<a class="tile tile-wide" href="projects/nautix.html">
-<div class="tile-text"><p class="tile-eyebrow">Computer vision · Underwater robotics</p><h3>Nautix — MATE ROV 2026</h3><p class="tile-line">Finding invasive green crabs from an underwater robot. 1st place, Best Design and Best Presentation.</p><span class="tile-cta">Case study ›</span></div>
-<div class="tile-media"><img src="projects/img/nautix/crabs-labelled.webp" alt="Test image from the Nautix dataset: four European green crabs outlined in red among other crab species" width="1200" height="1081" loading="lazy"/></div>
-</a>
-<a class="tile" href="projects/urdf2dt.html">
-<div class="tile-text"><p class="tile-eyebrow">Robotics · Research software</p><h3>URDF2DT</h3><p class="tile-line">Robot descriptions to exact DH models, with every frame edit checked. IEEE JAC-ECC 2026.</p><span class="tile-cta">Case study ›</span></div>
-<div class="tile-media light"><img src="projects/img/urdf2dt/ur5-frames.webp" alt="UR5 arm with its Denavit–Hartenberg frames F0 to F6 drawn on the URDF joint axes" width="1200" height="857" loading="lazy"/></div>
-</a>
-<a class="tile" href="projects/kaggle-fraud.html">
-<div class="tile-text"><p class="tile-eyebrow">Tabular ML · Kaggle</p><h3>Credit card fraud</h3><p class="tile-line">A cross-validated stack of 290 models. Rank 162, up 819 places on the private board.</p><span class="tile-cta">Case study ›</span></div>
-<div class="tile-media chart"><svg viewBox="0 0 580 300" role="img" aria-label="Cross-validated AUC rising from 0.94567 for a LightGBM baseline to 0.95251 for the final stacker" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Inter,sans-serif"><line x1="70" x2="530" y1="229.0" y2="229.0" stroke="rgba(255,255,255,.1)"/><text x="60" y="233.0" fill="#86868b" font-size="12" text-anchor="end">0.945</text><line x1="70" x2="530" y1="124.0" y2="124.0" stroke="rgba(255,255,255,.1)"/><text x="60" y="128.0" fill="#86868b" font-size="12" text-anchor="end">0.950</text><path d="M70.0 214.9 L223.3 104.5 L376.7 83.9 L530.0 71.3" fill="none" stroke="#f5f5f7" stroke-width="2.5" stroke-linejoin="round"/><circle cx="70.0" cy="214.9" r="4.5" fill="#000" stroke="#f5f5f7" stroke-width="2"/><text x="70.0" y="200.9" fill="#f5f5f7" font-size="13" text-anchor="middle">0.94567</text><text x="70.0" y="282" fill="#86868b" font-size="12" text-anchor="middle">LightGBM</text><circle cx="223.3" cy="104.5" r="4.5" fill="#000" stroke="#f5f5f7" stroke-width="2"/><text x="223.3" y="90.5" fill="#f5f5f7" font-size="13" text-anchor="middle">0.95093</text><text x="223.3" y="282" fill="#86868b" font-size="12" text-anchor="middle">+ features</text><circle cx="376.7" cy="83.9" r="4.5" fill="#000" stroke="#f5f5f7" stroke-width="2"/><text x="376.7" y="69.9" fill="#f5f5f7" font-size="13" text-anchor="middle">0.95191</text><text x="376.7" y="282" fill="#86868b" font-size="12" text-anchor="middle">+ public OOF</text><circle cx="530.0" cy="71.3" r="6" fill="#ff2d3a" stroke="#ff2d3a" stroke-width="2"/><text x="530.0" y="57.3" fill="#f5f5f7" font-size="13" text-anchor="middle">0.95251</text><text x="530.0" y="282" fill="#86868b" font-size="12" text-anchor="middle">+ stacker</text></svg></div>
-</a>
-</div>
-<h3 class="more-h">More projects</h3>
 <div class="cert-filters proj-filters" role="group" aria-label="Filter projects">
 <button class="cert-filter-btn proj-filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
 <button class="cert-filter-btn proj-filter-btn" type="button" data-filter="vision" aria-pressed="false">Computer vision</button>
@@ -1340,6 +1259,50 @@ nav.nav-hidden{transform:translateY(-100%)}
 </div>
 <div class="proj-group">
 <div class="projects-list stagger">
+<!-- MATE ROV -->
+<div class="project-card" data-cat="vision robotics">
+<div class="project-header">
+<div>
+<span class="project-badge">Computer Vision · Robotics</span>
+<h3 class="project-title">Nautix — MATE ROV 2026 (Pioneer)</h3>
+</div>
+<div class="project-links"><a class="project-link" href="projects/nautix.html">Case study ›</a> <a class="project-link" href="https://github.com/Abdelrahman-288/Mate-ROV-Pioneer-2026" rel="noopener" target="_blank">GitHub ↗</a></div>
+</div>
+<ul class="project-bullets">
+<li>Engineered a YOLOv8 object detection pipeline for European Green Crab identification using synthetic data augmentation and custom training to maximize accuracy on limited real-world data.</li>
+<li>Implemented trajectory interpolation for occluded frame recovery, achieving <span class="project-metric">over 95% trajectory continuity</span> across underwater test dives.</li>
+<li>Developed a 3D coral garden reconstruction system with calibrated real-world metric scaling for scientific biodiversity reporting.</li>
+<li>Team secured <span class="project-metric">1st Place, Best Design, and Best Presentation</span> at MATE ROV 2026 Pioneer Regional Competition.</li>
+<li>Next: for the 2027 season I moved up to Vortex Robotics' Explorer team (Titans), where I lead the 6-person computer vision team.</li>
+</ul>
+<div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">YOLOv8</span><span class="tech-tag">OpenCV</span><span class="tech-tag">NumPy</span><span class="tech-tag">Synthetic Data Generation</span><span class="tech-tag">Homography</span><span class="tech-tag">3D Reconstruction</span></div>
+</div>
+<!-- URDF2DT -->
+<div class="project-card" data-cat="robotics">
+<div class="project-header">
+<div>
+<span class="project-badge">Robotics · Kinematics · Desktop App</span>
+<h3 class="project-title">URDF2DT — Constraint-Aware DH Frame Editor</h3>
+</div>
+<div class="project-links"><a class="project-link" href="projects/urdf2dt.html">Case study ›</a> <a class="project-link" href="https://github.com/Abdelrahman-288/URDF2DT" rel="noopener" target="_blank">GitHub ↗</a></div>
+</div>
+<ul class="project-bullets">
+<li>Built a tool that turns a robot's URDF into a Standard Denavit–Hartenberg model automatically, then lets engineers make constrained frame edits while forward kinematics is re-checked against the original robot.</li>
+<li>Classifies each frame's geometry, reports its local freedoms and explicitly rejects ill-conditioned (near-parallel) cases instead of silently falling back.</li>
+<li>Shipped a native Qt/VTK desktop app with live joint sliders, 3D meshes and an FK calculator, plus a CLI, Jupyter walkthroughs (UR5, SCARA) and a Windows release candidate, with CI running pytest and mypy on Linux and Windows.</li>
+</ul>
+<div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">URDF</span><span class="tech-tag">DH Parameters</span><span class="tech-tag">CasADi</span><span class="tech-tag">Qt</span><span class="tech-tag">VTK / PyVista</span><span class="tech-tag">GitHub Actions</span><span class="tech-tag">mypy</span></div>
+</div>
+<!-- KAGGLE CREDIT CARD FRAUD -->
+<div class="project-card" data-cat="ml">
+<div class="project-header"><div><span class="project-badge">Kaggle · Tabular ML · Ensembling</span><h3 class="project-title">Credit Card Fraud Detection — Kaggle Playground S6E11</h3></div><div class="project-links"><a class="project-link" href="projects/kaggle-fraud.html">Case study ›</a> <a class="project-link" href="https://github.com/Abdelrahman-288/kaggle-credit-card-fraud" rel="noopener" target="_blank">GitHub ↗</a></div></div>
+<ul class="project-bullets">
+<li>Finished <span class="project-metric">rank 162 on the private leaderboard</span>, climbing <span class="project-metric">819 places</span> from the public board (private ROC AUC <span class="project-metric">0.94948</span>) by selecting final submissions on honest 5-fold cross-validation instead of public-leaderboard score.</li>
+<li>Engineered nested target encodings of numeric values, digits, decimals and feature interactions over 700K transactions, and trained GPU XGBoost, LightGBM, CatBoost, logistic regression and an MLP with periodic embeddings.</li>
+<li>Trained a target-first GPT-2 language model that scores each row under both labels with Bayes' rule, and combined ~290 out-of-fold models with a rank-normalized logistic stacker fit on GPU with PyTorch L-BFGS (<span class="project-metric">CV AUC 0.95251</span>).</li>
+</ul>
+<div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">XGBoost</span><span class="tech-tag">LightGBM</span><span class="tech-tag">CatBoost</span><span class="tech-tag">PyTorch</span><span class="tech-tag">Hugging Face Transformers</span><span class="tech-tag">Scikit-learn</span><span class="tech-tag">Pandas</span></div>
+</div>
 <!-- RAG E-COMMERCE -->
 <div class="project-card" data-cat="ml">
 <div class="project-header">
@@ -2407,27 +2370,6 @@ document.querySelectorAll('#projects .project-card').forEach(card=>{
     const card=b.closest('.project-card'); if(card.classList.contains('clamped'))return;
     [...card.querySelectorAll('.project-bullets li')].slice(2).forEach((li,i)=>
       li.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:380,delay:i*45,easing:EASE,fill:'backwards'}));
-  });
-})();
-
-/* ============================================================
-   RESTRAINT LAYER: product shot scales in, compact project rows
-   ============================================================ */
-(()=>{
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const shot=document.querySelector('.showcase img');
-  if(shot&&!reduce){
-    let ticking=false;
-    const frame=()=>{ticking=false;const r=shot.getBoundingClientRect();const p=Math.min(Math.max((innerHeight-r.top)/(innerHeight*.9),0),1);shot.style.transform=`scale(${.9+.1*p})`;};
-    addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame);}},{passive:true});
-    addEventListener('resize',frame);frame();
-  }
-  document.querySelectorAll('.projects-list .project-card').forEach(card=>{
-    const h=card.querySelector('.project-header'); if(!h)return;
-    h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','false');
-    const toggle=()=>{const open=card.classList.toggle('open');h.setAttribute('aria-expanded',String(open));};
-    h.addEventListener('click',e=>{if(e.target.closest('a'))return;toggle();});
-    h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
   });
 })();
 </script>
