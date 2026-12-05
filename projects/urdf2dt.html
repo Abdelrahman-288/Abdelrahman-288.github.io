@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#000000"/>
 <meta name="color-scheme" content="dark"/>
 <title>URDF2DT — Abdelrahman Ihab</title>
-<meta name="description" content="URDF2DT turns a robot's URDF into a Standard Denavit–Hartenberg model and keeps forward kinematics exact while engineers edit frames. Accepted at IEEE JAC-ECC 2026."/>
+<meta name="description" content="URDF2DT turns a robot's URDF into a Standard Denavit–Hartenberg model and lets engineers edit frames inside the convention's legal freedoms while forward kinematics stays exact. Accepted at IEEE JAC-ECC 2026."/>
 <meta property="og:title" content="URDF2DT — Abdelrahman Ihab"/>
-<meta property="og:description" content="URDF2DT turns a robot's URDF into a Standard Denavit–Hartenberg model and keeps forward kinematics exact while engineers edit frames. Accepted at IEEE JAC-ECC 2026."/>
+<meta property="og:description" content="URDF2DT turns a robot's URDF into a Standard Denavit–Hartenberg model and lets engineers edit frames inside the convention's legal freedoms while forward kinematics stays exact. Accepted at IEEE JAC-ECC 2026."/>
 <meta property="og:image" content="https://abdelrahman-288.github.io/og.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="stylesheet" href="../assets/article.css"/>
@@ -18,37 +18,96 @@
 <main class="rise">
 <p class="eyebrow">Case study · Robotics · Research software</p>
 <h1>URDF2DT</h1>
-<p class="lede">An open-source tool and desktop app that turns a robot's URDF description into a Standard Denavit–Hartenberg model, then lets engineers edit frames without ever breaking the robot's kinematics.</p>
+<p class="lede">An open-source framework and native desktop app that converts a robot's URDF description into a Standard Denavit–Hartenberg model, then lets engineers re-place DH frames only in ways that are geometrically legal, with every change checked so the robot's kinematics never silently change.</p>
 <div class="facts">
-<div class="fact"><b>≤ 4.07e-13 m</b><span>FK position error on six arms</span></div>
+<div class="fact"><b>84 / 84</b><span>legal edits passed local and FK checks</span></div>
+<div class="fact"><b>5.7e-16 m</b><span>max edited FK position residual (UR5)</span></div>
 <div class="fact"><b>550×</b><span>faster UR5 dynamics, CasADi vs MATLAB</span></div>
-<div class="fact"><b>&lt; 0.86%</b><span>NRMSE vs a Simscape model</span></div>
+<div class="fact"><b>314</b><span>automated tests, CI on Ubuntu and Windows</span></div>
 </div>
 
 <h2>The problem</h2>
-<p>Most open-source robots are published as <strong>URDF</strong> files, but teaching, many textbooks and classical analysis use <strong>Denavit–Hartenberg (DH)</strong> parameters. Converting by hand is slow and error-prone, and when an engineer adjusts a DH frame it is easy to silently change where the end-effector ends up.</p>
+<p>Open-source robots are almost always published as <strong>URDF</strong>: an XML tree of links and joints. Robotics courses, textbooks and a lot of classical analysis use <strong>Denavit–Hartenberg (DH)</strong> parameters instead, a compact four-number-per-joint table. Converting between the two by hand is slow and easy to get wrong.</p>
+<p>There is a second, subtler problem. A DH model is not unique: the same robot admits many valid frame placements, and engineers often want to move a frame to a more convenient spot. Move it the wrong way and the table still looks reasonable, but the end-effector now lands somewhere else. Nothing warns you.</p>
+<p><strong>Research question:</strong> can a researcher change a serial robot's Standard-DH frame convention within geometrically legal freedoms while preserving its URDF forward kinematics?</p>
 
-<h2>Approach</h2>
+<h2>How it works</h2>
+<pre>URDF file ─▶ bounded XML + structural validation ─▶ ordered serial chain
+          ─▶ automatic Standard-DH solver ─▶ immutable reference model
+          ─▶ editing session: classify axes ─▶ legal edit ─▶ compensate neighbours
+          ─▶ local geometry checks ─▶ accept frame ─▶ sampled URDF-vs-DH FK
+          ─▶ validated JSON session bundle ─▶ reload re-runs every check</pre>
 <ul>
-<li><strong>Automatic reference model.</strong> The tool extracts a user-selected serial chain from the URDF and builds a valid Standard-DH model, which stays immutable as the reference.</li>
-<li><strong>Constraint-aware editing.</strong> Engineers edit frames only within the convention's geometric freedoms. Each frame's geometry is classified, its local freedoms are reported, and ill-conditioned (near-parallel) cases are explicitly rejected instead of silently falling back.</li>
-<li><strong>Kinematics stay exact.</strong> Neighbouring frames are compensated automatically so the end-effector pose is preserved, and forward kinematics is re-checked against the original robot.</li>
-<li><strong>Dynamics.</strong> Link masses, centres of mass and inertia tensors are mapped into the DH frames, and closed-form Euler–Lagrange dynamics are generated, both symbolic and CasADi-based.</li>
-<li><strong>Usable by others.</strong> A native Qt/VTK desktop app with live joint sliders, 3D meshes and an FK calculator; a CLI; Jupyter walkthroughs (UR5, SCARA); a Windows release candidate; CI running pytest and mypy.</li>
+<li><strong>Input you can trust.</strong> The tool keeps the exact URDF bytes and their SHA-256 digest, validates structure before parsing, and extracts one user-selected serial path from the robot tree. Fixed joints contribute transforms; revolute, continuous and prismatic joints become DH rows.</li>
+<li><strong>An immutable reference.</strong> The automatic solver produces a baseline model that is never modified. All editing happens on a separate working copy, so you can always compare against, or restore, the original.</li>
+<li><strong>One convention, stated exactly.</strong> Standard DH, <code>A_i(q) = Rz(θ_i) · Tz(d_i) · Tx(a_i) · Rx(α_i)</code>, with base and tool transforms included. Revolute joints vary θ, prismatic joints vary d, and joint signs and zero offsets are preserved.</li>
+<li><strong>Usable without a GUI.</strong> The parser, solver and session run headlessly, so the same engine serves the desktop app, Jupyter notebooks and a CLI.</li>
 </ul>
 
-<h2>Results</h2>
+<h2>Editing only what geometry allows</h2>
+<p>The core idea is that the relation between two consecutive joint axes decides which frame moves are legal. URDF2DT classifies every pair and only exposes the controls that geometry permits:</p>
 <table>
-<tr><th>Check</th><th class="num">Result</th></tr>
-<tr><td>Forward-kinematics position error, six manipulators (UR5, Franka Panda, Quanser QArm, RRPR SCARA, two teaching models)</td><td class="num">≤ 4.07 × 10⁻¹³ m</td></tr>
-<tr><td>UR5 dynamics runtime, CasADi vs MATLAB Symbolic Math Toolbox</td><td class="num">550× faster</td></tr>
-<tr><td>Generated UR5 torques vs a Simscape Multibody model from the same URDF</td><td class="num">&lt; 0.86% NRMSE</td></tr>
+<tr><th>Axis relation</th><th>Allowed edit</th></tr>
+<tr><td>Parallel, distinct (including antiparallel)</td><td>Slide along the current z axis (m)</td></tr>
+<tr><td>Coincident parallel axes</td><td>Slide along z and rotate about z (m, rad)</td></tr>
+<tr><td>Intersecting, non-parallel</td><td>None: the frame is fixed, confirm it</td></tr>
+<tr><td>Skew</td><td>None: the frame is fixed, confirm it</td></tr>
+<tr><td>Borderline, within tolerance</td><td>Locked for review: no edit until resolved</td></tr>
 </table>
-<p>The paper, <strong>“URDF2DT: Bridging Open-Source Robot Descriptions and Classical Kinematic Conventions”</strong>, was accepted at JAC-ECC 2026 and will appear in IEEE Xplore.</p>
+<p>When an edit is allowed, the frame moves as <code>T_i' = T_i · Tz(δ) · Rz(φ)</code>. The solver then <strong>re-factors that row and the next one</strong> so every other frame stays exactly where it was; at the last frame it compensates the tool transform instead. Borderline cases are deliberately refused rather than silently "fixed", because a near-parallel decision made by rounding is exactly the kind of error the tool exists to prevent.</p>
 
-<h2>What's still open</h2>
-<p>A sampled forward-kinematics check is strong evidence but not a proof over the whole joint space. Testing the Windows build on a clean PC without Python, and the MATLAB reference comparisons, are listed as pending in the repository.</p>
-<div class="links"><a class="pill primary" href="https://github.com/Abdelrahman-288/URDF2DT">Code on GitHub</a><a class="pill ghost" href="../#research">Publications ›</a></div>
+<h2>Checks at every step</h2>
+<h3>Local checks, on every accepted frame</h3>
+<table>
+<tr><th>Check</th><th>What it guarantees</th></tr>
+<tr><td><code>rigid_frame</code></td><td>The frame is a finite rigid transform with an orthonormal, right-handed rotation</td></tr>
+<tr><td><code>joint_axis</code></td><td>The directed joint-axis line is preserved</td></tr>
+<tr><td><code>common_normal</code></td><td>The new x axis is perpendicular to the preceding z axis</td></tr>
+<tr><td><code>dh_factorization</code></td><td>The relative transform can be rebuilt exactly from one Standard-DH row</td></tr>
+<tr><td><code>edit_space</code></td><td>Every non-zero control was actually permitted by the current classification</td></tr>
+</table>
+<h3>Global check, on the whole robot</h3>
+<p>Forward kinematics from the URDF and from the edited DH model are compared over <strong>50 sampled poses</strong> (fixed seed 42, the zero pose always included, joint limits respected), reporting worst-case position error in metres and orientation error in radians against tolerances of 1e-4 m and 1e-4 rad.</p>
+<h3>A session you can audit</h3>
+<p>Frames are accepted <strong>in order</strong>: a frame unlocks only when its predecessors are accepted, only one proposal can be pending, rejected proposals are kept in history, and a failed check never half-commits a change. Accepting a changed frame invalidates the ones after it. Sessions export as a schema-versioned bundle (model, edit history, validation report, configuration) and <strong>reloading re-runs forward kinematics</strong> rather than trusting the saved result.</p>
+
+<h2>Dynamics</h2>
+<p>Link masses, centres of mass and inertia tensors are mapped into the DH frames, and closed-form <strong>Euler–Lagrange dynamics</strong> are generated both symbolically and with CasADi. For the UR5, the CasADi model evaluates <strong>550× faster</strong> than the MATLAB Symbolic Math Toolbox, and its torques match a Simscape Multibody model imported from the same URDF within <strong>0.86% NRMSE</strong>.</p>
+
+<h2>Experiments</h2>
+<p>All experiments ran on two independent UR5 descriptions (the bundled fixture and a supervisor-provided one) with identical controls, and every swept value started a fresh session and passed through the real acceptance gates.</p>
+<table>
+<tr><th>Experiment</th><th>What changed</th><th>Result</th></tr>
+<tr><td>Classification sensitivity</td><td>Parallel threshold from 1e-6 to 1e-4</td><td>No classification changes</td></tr>
+<tr><td>Legal edit sweep</td><td>21 values per freedom, translations ±1 m, rotations ±π</td><td>84 / 84 passed</td></tr>
+<tr><td>Sampling density</td><td>10, 50 and 200 poses</td><td>All combinations passed</td></tr>
+<tr class="best"><td>Negative control</td><td>A deliberate 1 mm error injected into one link length</td><td>Failed at every density, as it should</td></tr>
+<tr><td>Synthetic boundaries</td><td>Three threshold families, eight factors each</td><td>24 probes recorded with review locks</td></tr>
+</table>
+<p>Across the 84 legal edits the largest residuals were <strong>5.69 × 10⁻¹⁶ m</strong> and <strong>2.98 × 10⁻⁸ rad</strong>, which is floating-point round-off (the orientation metric itself has a floor near 10⁻⁸ rad). The negative control matters as much as the passes: it shows the checks catch a real 1 mm mistake rather than approving everything.</p>
+<h3>Beyond the UR5</h3>
+<p>To show it was not tuned to one robot, I tested a structurally different <strong>four-axis RRPR SCARA</strong> with a downward prismatic joint, antiparallel axes and non-trivial base and tool transforms, with no changes to the production solver. Against an independent analytic calculation over 200 poses, the maximum matrix-element residual was <strong>7.77 × 10⁻¹⁶</strong>. In the paper, forward-kinematics position errors stayed at round-off level (<strong>≤ 4.07 × 10⁻¹³ m</strong>) across six manipulators: UR5, Franka Panda, a SolidWorks-exported Quanser QArm, the RRPR SCARA and two teaching models.</p>
+
+<h2>Built to be used, not just published</h2>
+<ul>
+<li><strong>Native desktop app</strong> (Qt and VTK/PyVista): live joint sliders, constrained DH previews, robot meshes, a searchable robot hierarchy, chain selection, geometric axis flips, a live FK calculator, portable projects, recovery and reporting, light and dark themes.</li>
+<li><strong>Windows release candidate (v1.0)</strong>: a standalone build that runs without Python, shipped with a SHA-256 checksum and curated example robots (serial arm, SCARA, two-branch robot) with exercises and FK answers.</li>
+<li><strong>Notebook and CLI</strong>: a complete UR5 walkthrough that validates, parses, edits, checks and exports, re-run in a fresh kernel; and scripted research runs that record source hashes, code fingerprints and versions.</li>
+<li><strong>Testing</strong>: 314 automated tests and type checks across 38 source files, with continuous integration on Ubuntu (Python 3.10 and 3.12) and Windows (Python 3.12).</li>
+</ul>
+
+<h2>Honest scope</h2>
+<ul>
+<li>Sampled forward kinematics is strong evidence, not a proof over the whole joint space. The tests are regression evidence, not formal verification.</li>
+<li>One selected serial chain is solved at a time: closed loops, floating or planar joints and mimic coupling are out of scope.</li>
+<li>Tolerances are provisional, and comparison with an external MATLAB reference is still open. Clean-PC testing of the Windows build is pending.</li>
+<li>This is a computational study of idealized kinematics, not a measurement of physical robot accuracy.</li>
+</ul>
+
+<h2>Publication</h2>
+<p><strong>“URDF2DT: Bridging Open-Source Robot Descriptions and Classical Kinematic Conventions.”</strong> Abdelrahman Ihab, Mohamed Ahmed Abdalfattah, Ahmed Asker · E-JUST and Mansoura University. Accepted at the 14th International Japan-Africa Conference on Electronics, Communications and Computations (JAC-ECC 2026), to appear in IEEE Xplore.</p>
+
+<div class="links"><a class="pill primary" href="https://github.com/Abdelrahman-288/URDF2DT">Code on GitHub</a><a class="pill ghost" href="https://github.com/Abdelrahman-288/URDF2DT/releases/tag/v1.0">Windows release ›</a><a class="pill ghost" href="../#research">Publications ›</a></div>
 </main>
 <footer>Abdelrahman Ihab · Alexandria, Egypt · <a href="../">abdelrahman-288.github.io</a></footer>
 </body>
